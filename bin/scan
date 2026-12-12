@@ -1,0 +1,53 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+spl_autoload_register(function ($class) {
+    if (strpos($class, 'NeuroScan\\') !== 0) return;
+    $file = __DIR__ . '/../src/' . str_replace('\\', '/', substr($class, 9)) . '.php';
+    if (file_exists($file)) require $file;
+});
+
+$url = $argv[1] ?? null;
+$jsonFlag = in_array('--json', $argv, true);
+
+if (!$url || str_starts_with($url, '--')) {
+    fwrite(STDERR, "Usage: bin/scan <url> [--json]\n");
+    fwrite(STDERR, "Example: bin/scan https://example.com --json\n");
+    exit(1);
+}
+
+$config = new \NeuroScan\Core\Config(__DIR__ . '/../.env');
+$scanner = new \NeuroScan\Scanner($config);
+$result = $scanner->scan($url);
+
+if ($jsonFlag) {
+    echo json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n";
+} else {
+    echo "\n🔍 NeuroScan: {$url}\n\n";
+    echo "Summary: {$result['summary']['fails']} FAIL, {$result['summary']['warns']} WARN, {$result['summary']['passes']} PASS\n\n";
+    foreach ($result['results'] as $checker => $checks) {
+        echo "── {$checker} ──\n";
+        foreach ($checks as $c) {
+            $icon = match($c['status']) {
+                'FAIL' => '❌',
+                'WARN' => '⚠️ ',
+                'PASS' => '✅',
+                'SKIP' => '⏭️ ',
+                default => '  ',
+            };
+            echo "  {$icon} [{$c['status']}] {$c['message']}\n";
+            if (!empty($c['wcag'])) echo "       WCAG: {$c['wcag']}\n";
+            if (!empty($c['fix'])) echo "       Fix:  {$c['fix']}\n";
+            if (!empty($c['details']['list'])) {
+                foreach (array_slice($c['details']['list'], 0, 5) as $item) {
+                    echo "         • {$item}\n";
+                }
+                if (($c['details']['total'] ?? 0) > 5) {
+                    echo "         ... and " . ($c['details']['total'] - 5) . " more\n";
+                }
+            }
+        }
+        echo "\n";
+    }
+}

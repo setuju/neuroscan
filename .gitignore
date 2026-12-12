@@ -1,0 +1,23 @@
+# Dependencies
+/vendor/
+composer.lock
+
+# Runtime
+/storage/
+/storage/scans/
+*.sqlite
+*.log
+error_log
+
+# Environment
+.env
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Build
+/build/
+/dist/
