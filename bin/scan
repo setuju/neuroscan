@@ -8,13 +8,33 @@ spl_autoload_register(function ($class) {
     if (file_exists($file)) require $file;
 });
 
-$url = $argv[1] ?? null;
+$url = null;
+$htmlFile = null;
 $jsonFlag = in_array('--json', $argv, true);
 
-if (!$url || str_starts_with($url, '--')) {
+foreach ($argv as $arg) {
+    if (str_starts_with($arg, '--html=')) {
+        $htmlFile = substr($arg, 7);
+    } elseif (str_starts_with($arg, '--')) {
+        continue;
+    } elseif ($url === null) {
+        $url = $arg;
+    }
+}
+
+if ($url === null && $htmlFile === null) {
     fwrite(STDERR, "Usage: bin/scan <url> [--json]\n");
+    fwrite(STDERR, "       bin/scan --html=<file.html> [--json]\n");
     fwrite(STDERR, "Example: bin/scan https://example.com --json\n");
     exit(1);
+}
+
+if ($htmlFile !== null) {
+    if (!is_file($htmlFile)) {
+        fwrite(STDERR, "File not found: {$htmlFile}\n");
+        exit(1);
+    }
+    $url = 'file://' . realpath($htmlFile);
 }
 
 $config = new \NeuroScan\Core\Config(__DIR__ . '/../.env');

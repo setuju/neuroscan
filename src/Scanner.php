@@ -6,6 +6,9 @@ namespace NeuroScan;
 use NeuroScan\Core\Config;
 use NeuroScan\Core\HttpFetcher;
 use NeuroScan\Checkers\WcagChecker;
+use NeuroScan\Checkers\CognitiveLoadChecker;
+use NeuroScan\Checkers\ReadingLevelChecker;
+use NeuroScan\Checkers\MotionChecker;
 
 final class Scanner
 {
@@ -15,12 +18,20 @@ final class Scanner
     {
         $startTime = microtime(true);
 
-        $fetcher = new HttpFetcher(
-            $this->config->get('USER_AGENT', 'NeuroScan/0.1'),
-            $this->config->int('SCAN_TIMEOUT', 30)
-        );
-
-        $page = $fetcher->fetch($url);
+        // Support local HTML test files (file:// or path)
+        if (str_starts_with($url, 'file://') || (is_file($url) && !preg_match('#^https?://#i', $url))) {
+            $localPath = str_starts_with($url, 'file://') ? substr($url, 7) : $url;
+            $body = @file_get_contents($localPath);
+            $page = $body === false
+                ? ['ok'=>false, 'status'=>0, 'body'=>'', 'headers'=>[], 'url'=>$url, 'error'=>'Cannot read local file']
+                : ['ok'=>true, 'status'=>200, 'body'=>$body, 'headers'=>[], 'url'=>$url, 'error'=>''];
+        } else {
+            $fetcher = new HttpFetcher(
+                $this->config->get('USER_AGENT', 'NeuroScan/0.1'),
+                $this->config->int('SCAN_TIMEOUT', 30)
+            );
+            $page = $fetcher->fetch($url);
+        }
 
         if (!$page['ok']) {
             return [
@@ -37,6 +48,9 @@ final class Scanner
         // Run checkers
         $checkers = [
             new WcagChecker($page['body'], $url),
+            new CognitiveLoadChecker($page['body'], $url),
+            new ReadingLevelChecker($page['body'], $url),
+            new MotionChecker($page['body'], $url),
         ];
 
         $results = [];

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test</title>
+    <style>
+        @keyframes flash { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        .blink { animation: flash 0.3s infinite; }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+    <marquee>Scrolling text distracts</marquee>
+
+    <h2>Section One</h2>
+    <p>This is a paragraph. It has multiple sentences. Some of them are quite long to demonstrate how hard long sentences are to read for people with dyslexia or other reading difficulties. The complexity compounds when vocabulary includes jargon like utilize, leverage, synergy, facilitate, and implement.</p>
+
+    <video autoplay src="test.mp4"></video>
+    <audio autoplay src="test.mp3"></audio>
+
+    <div class="carousel autoplay">
+        <div class="slide">Slide 1</div>
+        <div class="slide">Slide 2</div>
+    </div>
+
+    <div class="modal">Popup 1</div>
+    <div class="modal">Popup 2</div>
+    <div class="modal">Popup 3</div>
+    <div class="modal">Popup 4</div>
+
+    <div class="blink">Flashing text</div>
+
+    <nav><nav><nav><nav><nav><nav>Nested nav</nav></nav></nav></nav></nav></nav>
+
+    <a href="#1">Link 1</a>
+    <a href="#2">Link 2</a>
+    <a href="#3">Link 3</a>
+    <a href="#4">Link 4</a>
+    <a href="#5">Link 5</a>
+
+    <form>
+        <input type="text" placeholder="No label">
+        <input type="email" placeholder="No label 2">
+        <input type="password" placeholder="No label 3">
+    </form>
+
+    <div class="parallax">Parallax section</div>
+    <div class="sticky">Sticky</div>
+    <div class="fixed">Fixed</div>
+    <div class="sticky">Sticky 2</div>
+</body>
+</html>
