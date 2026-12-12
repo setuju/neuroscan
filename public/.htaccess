@@ -1,0 +1,25 @@
+# Security headers
+<IfModule mod_headers.c>
+  Header set X-Frame-Options "DENY"
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  Header set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; base-uri 'self'; form-action 'self'"
+</IfModule>
+
+# Block sensitive directories
+RedirectMatch 403 ^/\.env
+RedirectMatch 403 ^/\.git
+RedirectMatch 403 ^/storage/
+RedirectMatch 403 ^/src/
+RedirectMatch 403 ^/database/
+RedirectMatch 403 ^/tests/
+RedirectMatch 403 ^/bin/
+
+# Force HTTPS
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>

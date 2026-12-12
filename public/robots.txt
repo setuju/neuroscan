@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /scan-view.php
+Disallow: /scan.php
