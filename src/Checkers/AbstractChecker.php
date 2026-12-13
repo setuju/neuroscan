@@ -11,7 +11,7 @@ abstract class AbstractChecker implements CheckerInterface
 
     public function __construct(string $html, string $url)
     {
-        $this->html = $html;
+        $this->html = (string)$html;
         $this->url  = $url;
     }
 

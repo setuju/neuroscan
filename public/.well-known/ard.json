@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:neuro.saturumah.net:tools:neuroscan",
+      "displayName": "NeuroScan",
+      "type": "application/a2a-agent-card+json",
+      "data": {
+        "name": "NeuroScan",
+        "description": "Accessibility scanner for neurodivergent minds (ADHD, autism, dyslexia).",
+        "url": "https://neuro.saturumah.net/"
+      }
+    }
+  ]
+}

@@ -8,7 +8,7 @@ It goes beyond WCAG basics to check for:
 - 🧠 **Cognitive load** — too many interactive elements, overwhelming layout
 - 📖 **Reading level** — Dyslexia-friendly Flesch-Kincaid scoring
 - 🎬 **Motion** — animations without `prefers-reduced-motion`
-- ♿ **WCAG 2.1 AA** — alt text, labels, lang, viewport
+- ♿ **WCAG 2.2 AA** — alt text, labels, lang, viewport
 - ⏱️ **Time pressure** — countdown timers without pause
 - 🎯 **Focus indicators** — keyboard navigation without visible focus
 

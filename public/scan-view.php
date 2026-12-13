@@ -46,7 +46,7 @@ if ($job['status'] === 'pending') {
                 $result['summary']['passes'],
                 $result['summary']['skips'],
                 $result['meta']['duration_sec'] ?? 0,
-                json_encode($result),
+                json_encode($result, JSON_INVALID_UTF8_SUBSTITUTE | JSON_UNESCAPED_SLASHES),
                 $id,
             ]
         );

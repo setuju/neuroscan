@@ -9,6 +9,9 @@ use NeuroScan\Checkers\WcagChecker;
 use NeuroScan\Checkers\CognitiveLoadChecker;
 use NeuroScan\Checkers\ReadingLevelChecker;
 use NeuroScan\Checkers\MotionChecker;
+use NeuroScan\Checkers\TypographyChecker;
+use NeuroScan\Checkers\ColorSensoryChecker;
+use NeuroScan\Checkers\PredictabilityChecker;
 
 final class Scanner
 {
@@ -35,10 +38,44 @@ final class Scanner
 
         if (!$page['ok']) {
             return [
+                'meta' => ['url' => $url, 'timestamp' => date('c'), 'error' => $page['error']],
+                'summary' => ['fails' => 0, 'warns' => 0, 'passes' => 0, 'skips' => 0, 'status' => 'ERROR'],
+                'results' => [],
+            ];
+        }
+
+        // Deteksi Blokir Cloudflare / WAF / CAPTCHA
+        $body = $page['body'] ?? '';
+        $bodyLen = strlen($body);
+        $textContent = trim(strip_tags($body));
+        $textLen = strlen($textContent);
+        $linkCount = preg_match_all('/<a\s+[^>]*href=/i', $body);
+
+        $isBlocked = (
+            $page['status'] >= 403 ||
+            $page['status'] === 429 ||
+            stripos($body, 'Attention Required! | Cloudflare') !== false ||
+            stripos($body, 'cf-browser-verification') !== false ||
+            stripos($body, 'Just a moment...') !== false ||
+            stripos($body, 'Access Denied') !== false ||
+            stripos($body, 'Robot Check') !== false ||
+            stripos($body, 'opfcaptcha') !== false ||
+            stripos($body, 'validateCaptcha') !== false ||
+            stripos($body, 'Checking your browser before accessing') !== false
+        );
+
+        // Soft-Block heuristic: halaman terlihat valid tapi sangat kecil/empty
+        if (!$isBlocked && $bodyLen < 5000 && $textLen < 300 && $linkCount <= 3) {
+            $isBlocked = true;
+        }
+
+        if ($isBlocked) {
+            return [
                 'meta' => [
-                    'url'       => $url,
+                    'url' => $url,
                     'timestamp' => date('c'),
-                    'error'     => $page['error'],
+                    'error' => 'Scan blocked by target website. The server returned a bot-challenge page, CAPTCHA, WAF block, or empty response. ' .
+                               'This is common with Cloudflare, Amazon, and large e-commerce sites that actively block automated scanners.',
                 ],
                 'summary' => ['fails' => 0, 'warns' => 0, 'passes' => 0, 'skips' => 0, 'status' => 'ERROR'],
                 'results' => [],
@@ -51,6 +88,9 @@ final class Scanner
             new CognitiveLoadChecker($page['body'], $url),
             new ReadingLevelChecker($page['body'], $url),
             new MotionChecker($page['body'], $url),
+            new TypographyChecker($page['body'], $url),
+            new ColorSensoryChecker($page['body'], $url),
+            new PredictabilityChecker($page['body'], $url),
         ];
 
         $results = [];

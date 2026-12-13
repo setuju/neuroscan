@@ -18,6 +18,26 @@ if (!filter_var($url, FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $url)
     exit;
 }
 
+// ─── SSRF Defense in Depth ────────────────────────────
+$host = strtolower(parse_url($url, PHP_URL_HOST) ?? '');
+$blockedNames = ['localhost', 'localhost.localdomain', 'metadata.google.internal', 'metadata'];
+if ($host === '' || in_array($host, $blockedNames, true)) {
+    header('Location: /?error=' . urlencode('Blocked: internal hostname'));
+    exit;
+}
+// Resolve host and reject if any IP is private/reserved
+$ips = filter_var($host, FILTER_VALIDATE_IP) ? [$host] : (gethostbynamel($host) ?: []);
+if (empty($ips)) {
+    header('Location: /?error=' . urlencode('DNS resolution failed for target host'));
+    exit;
+}
+foreach ($ips as $ip) {
+    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+        header('Location: /?error=' . urlencode('Blocked: target resolves to private/reserved IP address'));
+        exit;
+    }
+}
+
 $config = new NeuroScan\Core\Config(__DIR__ . '/../.env');
 $db = new NeuroScan\Core\Db(__DIR__ . '/../storage/neuroscan.sqlite');
 

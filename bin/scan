@@ -12,7 +12,8 @@ $url = null;
 $htmlFile = null;
 $jsonFlag = in_array('--json', $argv, true);
 
-foreach ($argv as $arg) {
+// Skip script name ($argv[0])
+foreach (array_slice($argv, 1) as $arg) {
     if (str_starts_with($arg, '--html=')) {
         $htmlFile = substr($arg, 7);
     } elseif (str_starts_with($arg, '--')) {

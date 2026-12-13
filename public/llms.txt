@@ -1,0 +1,12 @@
+# NeuroScan
+
+> NeuroScan is a free accessibility scanner specifically designed for neurodivergent users (ADHD, autism, dyslexia).
+
+## About
+NeuroScan analyzes websites and produces a report with actionable fixes. It checks for WCAG 2.2 AA basics, cognitive load (ADHD), reading level (Dyslexia), and motion safety (Autism).
+
+## Links
+- [Homepage](https://neuro.saturumah.net/)
+- [Methodology](https://neuro.saturumah.net/methodology.php)
+- [How to Use](https://neuro.saturumah.net/how-to-use.php)
+- [Source Code](https://github.com/setuju/neuroscan)
