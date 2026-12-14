@@ -1,25 +1,38 @@
 <?php
 $title = 'How to Use';
-$description = 'Learn how to use NeuroScan to scan websites for neurodivergent accessibility issues in just 3 seconds.';
+$description = 'Learn how to use NeuroScan via Web Scanner, Cross-Browser Extension (Firefox, Edge, Chrome), or CLI.';
 require 'includes/header.php';
 ?>
 <div class="page-content glass">
     <h1>How to Use NeuroScan</h1>
 
-    <h2>Step 1: Paste a URL</h2>
-    <p>Go to the <a href="/">homepage</a> and enter the URL of any public website (e.g., <code>https://example.com</code>).</p>
+    <h2>Option 1: Web Scanner (Instant &amp; Shareable)</h2>
+    <ol>
+      <li style="margin-bottom: 0.6rem;">Go to the <a href="/">homepage</a> and enter the URL of any public website (e.g., <code>https://example.com</code>).</li>
+      <li style="margin-bottom: 0.6rem;">Click <strong>Scan now</strong>. NeuroScan fetches the page source without executing third-party scripts and runs all 7 neuro-accessibility checkers in ~3 seconds.</li>
+      <li style="margin-bottom: 0.6rem;">Review your <strong>FAIL</strong> (critical barriers), <strong>WARN</strong> (recommended improvements), and <strong>PASS</strong> items, complete with copy-paste code fixes and a shareable report URL.</li>
+    </ol>
 
-    <h2>Step 2: Wait 3 Seconds</h2>
-    <p>NeuroScan fetches the HTML, runs it through our 7 checkers, and generates a report. No JavaScript is executed; we only analyze the raw source code.</p>
+    <h2>Option 2: Browser Extension v0.6.1 (DevTools Precision)</h2>
+    <p>For JavaScript-heavy web apps (SPAs), authenticated pages behind logins, or engine-level DevTools verification, run NeuroScan directly inside your browser:</p>
+    <ul>
+      <li style="margin-bottom: 0.6rem;"><strong>Download Package:</strong> Get the <a href="https://github.com/setuju/neuroscan-ext/releases/download/v0.6.1/neuroscan-firefox-v0.6.1.zip">Firefox (.zip)</a>, <a href="https://github.com/setuju/neuroscan-ext/releases/download/v0.6.1/neuroscan-edge-v0.6.1.zip">Edge (.zip)</a>, or <a href="https://github.com/setuju/neuroscan-ext/releases/download/v0.6.1/neuroscan-chrome-v0.6.1.zip">Chrome (.zip)</a> release from <a href="https://github.com/setuju/neuroscan-ext" target="_blank" rel="noopener">github.com/setuju/neuroscan-ext</a>.</li>
+      <li style="margin-bottom: 0.6rem;"><strong>Quick Scan Tab (All Browsers):</strong> Audits live <code>window.getComputedStyle()</code> values, heading hierarchy, reading level, and active <code>document.getAnimations()</code> loops locally in milliseconds.</li>
+      <li style="margin-bottom: 0.6rem;"><strong>🔬 DevTools Audit (Chrome &amp; Edge):</strong> Attaches Chrome DevTools Protocol (<code>CDP 1.3</code>) to inspect Chromium's native <strong>Full Accessibility Tree (<code>AXTree</code>)</strong> and live-emulate <code>prefers-reduced-motion: reduce</code>.</li>
+      <li style="margin-bottom: 0.6rem;"><strong>Open Full Web Report ↗:</strong> Click inside the extension popup to launch <code>neuro.saturumah.net</code> with your active tab URL automatically pre-filled.</li>
+    </ul>
 
-    <h2>Step 3: Review the Report</h2>
-    <p>Your report will show the total number of Failures (critical barriers), Warnings (improvements suggested), and Passes.</p>
+    <h2>Option 3: CLI Scanner (CI/CD &amp; Automation)</h2>
+    <p>Run NeuroScan from your terminal or automated pipeline using the open-source repository (<a href="https://github.com/setuju/neuroscan" target="_blank" rel="noopener">github.com/setuju/neuroscan</a>):</p>
+    <div class="fix-hint">
+      <code style="font-size: 0.92rem;">php bin/scan https://example.com --json</code>
+    </div>
 
     <h2>Who is this for?</h2>
     <ul>
-      <li><strong>Developers & Designers:</strong> Catch accessibility issues before launch.</li>
-      <li><strong>Content Creators:</strong> Verify if your writing is accessible to dyslexic readers.</li>
-      <li><strong>Agencies:</strong> Provide neuro-inclusive audits to your clients.</li>
+      <li><strong>Developers &amp; Designers:</strong> Catch cognitive, sensory, and WCAG 2.2 barriers before launch.</li>
+      <li><strong>Content Creators:</strong> Verify if your writing is clear and accessible to dyslexic readers.</li>
+      <li><strong>QA Engineers &amp; Agencies:</strong> Combine automated CLI JSON checks with live DevTools Accessibility Tree audits.</li>
     </ul>
   </div>
 <?php require 'includes/footer.php'; ?>
