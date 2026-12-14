@@ -34,7 +34,7 @@ $isHome = ($path === '/' || $path === '/index.php');
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=3">
-<link rel="stylesheet" href="/assets/style.css?v=2">
+<link rel="stylesheet" href="/assets/style.css?v=3">
 <style>body{background-image:radial-gradient(ellipse 60% 50% at 20% 30%, rgba(99,102,241,0.15) 0%, transparent 70%),radial-gradient(ellipse 50% 60% at 80% 70%, rgba(236,72,153,0.15) 0%, transparent 70%);}</style>
 
 <style>
