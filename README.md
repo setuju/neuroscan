@@ -1,84 +1,106 @@
 <div align="center">
 
+<img src="public/assets/favicon.svg" alt="NeuroScan Logo" width="84" height="84">
+
 # 🔍 NeuroScan
 
-**Accessibility scanner for neurodivergent minds — ADHD, autism, dyslexia.**
+**Inclusive accessibility auditing suite for neurodivergent minds — ADHD, autism, and dyslexia.**
 
-[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://neuro.saturumah.net/)
-[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2%20AA-blue)](https://www.w3.org/TR/WCAG22/)
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![Live Demo](https://img.shields.io/badge/demo-neuro.saturumah.net-brightgreen)](https://neuro.saturumah.net/)
+[![Browser Extension](https://img.shields.io/badge/extension-v0.6.1%20(Firefox%20%7C%20Edge%20%7C%20Chrome)-38bdf8)](https://github.com/setuju/neuroscan-ext)
+[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2%20AA%20%2B%20W3C%20COGA-blue)](https://www.w3.org/TR/WCAG22/)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
 [![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-purple)](https://www.php.net/)
-[![Benchmark](https://img.shields.io/badge/benchmark-12%2F15%20clean-success)]()
+[![Benchmark](https://img.shields.io/badge/benchmark-11%2F15%20clean-success)](#benchmark-11-of-15-industry-sites-clean)
 
-[🌐 Live](https://neuro.saturumah.net/) · [📊 Sample Report](https://neuro.saturumah.net/report.php?id=8ad39167b430a5e9) · [📖 Methodology](https://neuro.saturumah.net/methodology.php) · [🐛 Issues](https://github.com/setuju/neuroscan/issues)
+[🌐 Live Web App](https://neuro.saturumah.net/) · [🧩 Browser Extension v0.6.1](https://github.com/setuju/neuroscan-ext) · [📖 Methodology](https://neuro.saturumah.net/methodology.php) · [📘 How to Use](https://neuro.saturumah.net/how-to-use.php) · [🐛 Issues](https://github.com/setuju/neuroscan/issues)
 
 </div>
 
 ---
 
-## Why NeuroScan?
+## 🧠 Why NeuroScan?
 
-**1 in 5 people are neurodivergent.** ADHD, autism, dyslexia, dyscalculia. Existing accessibility tools (WAVE, axe, Lighthouse) catch WCAG violations but miss the psychological barriers these users face:
+**1 in 5 people are neurodivergent** (ADHD, autism, dyslexia, dyscalculia). Traditional accessibility checkers catch missing `alt` attributes, yet overlook the cognitive overload, sensory triggers, and reading friction that make modern websites exhausting or unusable:
 
-| Barrier | Who's affected | Example |
-|---|---|---|
-| 🧠 **Cognitive overload** | ADHD | 100+ links, popups, dense text |
-| 📖 **Reading difficulty** | Dyslexia | Line-height < 1.5, serif body text, 40-word sentences |
-| 🎬 **Sensory overload** | Autism | Auto-play video, flashing animations, unexpected motion |
+| Barrier | Who's Affected | Real-World Example |
+| --- | --- | --- |
+| 🧠 **Cognitive Overload** | ADHD | 70+ ungrouped links, intrusive modals, >320-word walls of text |
+| 📖 **Reading Difficulty** | Dyslexia | Tight `line-height < 1.5`, justified text rivers, dense 40-word sentences |
+| 🎬 **Sensory Overload** | Autism / Vestibular | Auto-playing video, infinite CSS loops, ignoring `prefers-reduced-motion` |
+| 🧭 **Unpredictable UI** | Autism / Cognitive | Unannounced `target="_blank"` tabs, unlabeled icon-only buttons |
 
-**NeuroScan checks all 7 dimensions** in a single 3-second scan — with peer-reviewed research behind every checker.
-
----
-
-## ✨ What it checks
-
-### 7 specialized checkers
-
-| # | Checker | Detects |
-|---|---|---|
-| 1 | **WCAG 2.2 AA Basics** | Alt text, form labels, viewport zoom, headings, skip links, error messages |
-| 2 | **Cognitive Load (ADHD)** | Link density, cookie banners, dense text blocks (>320 words) |
-| 3 | **Reading Level (Dyslexia)** | Flesch-Kincaid, SMOG, sentence length, jargon — **multi-language** (EN / ID / MS) |
-| 4 | **Motion Safety (Autism)** | Autoplay, marquee/blink, `prefers-reduced-motion`, vestibular triggers |
-| 5 | **Typography & Text Layout** | Serif fonts, line-height < 1.5, justified text, ALL CAPS paragraphs |
-| 6 | **Color & Sensory Balance** | Extreme black/white contrast, high-saturation neon, text-over-pattern |
-| 7 | **Predictability & Navigation** | Icon-only buttons, `target="_blank"` warnings, `onchange` handlers |
-
-### Every finding includes
-- 🚦 **Severity badge** (FAIL / WARN / PASS / SKIP)
-- 💡 **Actionable fix hint** — e.g., `Fix: Increase line-height to 1.5 for long articles.`
-- 📚 **WCAG reference** — e.g., `WCAG 1.4.12`
-- 🎯 **Profile summary** — instant ADHD / Dyslexia / Autism status at the top
+**NeuroScan bridges WCAG 2.2 AA with W3C Cognitive Accessibility (COGA)** — available as a **zero-install Web App**, a **CI/CD CLI Scanner**, and a **Cross-Browser Extension with Chrome DevTools Protocol (`CDP 1.3`)**.
 
 ---
 
-## 🚀 Try it
+## 🌐 The NeuroScan Ecosystem
 
-### Live (no install)
-👉 **https://neuro.saturumah.net/**
-
-Paste a GitHub URL or website → get an actionable report in 3 seconds.
-
-### CLI
-
-    git clone https://github.com/setuju/neuroscan.git
-    cd neuroscan
-    cp .env.example .env
-    ./bin/scan "https://www.w3.org/WAI/cognitive/"
-
-    # JSON output
-    ./bin/scan "https://www.w3.org/WAI/cognitive/" --json
-
-### Self-host
-
-    php -S 127.0.0.1:8080 -t public
-    # open http://127.0.0.1:8080
-
-Requirements: PHP 8.1+ with `curl`, `sqlite3`, `dom`, `mbstring`. No composer needed — pure PHP, zero runtime dependencies.
+| Component | Repository / URL | Best For |
+| --- | --- | --- |
+| **Web Scanner & API** | [neuro.saturumah.net](https://neuro.saturumah.net/) | Instant 3-second audits of public URLs with shareable report links |
+| **CLI Scanner** | `./bin/scan` (this repo) | Automated terminal checks & `--json` output in CI/CD pipelines |
+| **Browser Extension (`v0.6.1`)** | [setuju/neuroscan-ext](https://github.com/setuju/neuroscan-ext) | Live `getComputedStyle()`, SPAs (React/Vue/Next.js), pages behind logins, and **DevTools `FullAXTree` + `prefers-reduced-motion` emulation** |
 
 ---
 
-## 📊 Benchmark: 12 of 15 Industry Sites Clean
+## ✨ What It Checks (7 Core Checkers + DevTools Engine)
+
+| # | Category | Key Heuristics & Standards |
+| --- | --- | --- |
+| 1 | **WCAG 2.2 AA Basics** | `lang` attribute, `<title>`, viewport zoom (`WCAG 1.4.4`), `alt` text, form labels, single `<h1>`, accessible button names, skip-to-content link |
+| 2 | **Cognitive Load (ADHD)** | Main-area link density (`W3C COGA`), intrusive popups/cookie walls, dense text blocks (>320 words) |
+| 3 | **Reading Level (Dyslexia)** | Flesch-Kincaid & SMOG readability scores, average sentence length, jargon & idiom detection (multi-language EN / ID / MS) |
+| 4 | **Motion Safety (Autism)** | Autoplay media, `<marquee>`/`<blink>`, infinite animations, vestibular triggers, `prefers-reduced-motion` support (`WCAG 2.3.3`) |
+| 5 | **Typography & Text Layout** | Dyslexia-friendly sans-serif fonts, `line-height >= 1.5` (`WCAG 1.4.12`), no justified text (`WCAG 1.4.8`), no ALL CAPS paragraphs |
+| 6 | **Color & Sensory Balance** | Extreme pure `#000` on `#FFF` glare (`WCAG 1.4.6`), high-saturation neon backgrounds, text over noisy patterns |
+| 7 | **Predictability & Navigation** | Unwarned new-tab links (`WCAG 3.2.5`), icon-only buttons/links without labels (`WCAG 4.1.2`, `2.4.4`), unexpected `onchange` context shifts |
+| 8 | **DevTools Engine (Extension)** | Chromium native **`Accessibility.getFullAXTree`** node inspection & live **`Emulation.setEmulatedMedia`** reduced-motion verification |
+
+Every finding includes a **severity badge** (`FAIL` / `WARN` / `PASS` / `SKIP`), a **WCAG / W3C COGA reference**, an **actionable copy-paste code fix**, and an instant **ADHD / Dyslexia / Autism readiness summary**.
+
+---
+
+## 🚀 Quick Start
+
+### 1. Web App (Zero Install)
+
+Open **[https://neuro.saturumah.net/](https://neuro.saturumah.net/)** and paste any public URL—or pass `?url=https://example.com` to pre-fill automatically.
+
+### 2. Browser Extension (`v0.6.1` — Firefox, Edge, Chrome)
+
+Download ready-to-load packages from **[setuju/neuroscan-ext Releases](https://github.com/setuju/neuroscan-ext/releases/tag/v0.6.1)**:
+
+- 🦊 **Firefox:** `neuroscan-firefox-v0.6.1.zip` (`about:debugging` → *Load Temporary Add-on*)
+- 🌐 **Microsoft Edge:** `neuroscan-edge-v0.6.1.zip` (`edge://extensions` → *Developer mode* → *Load unpacked*)
+- 🧩 **Google Chrome / Brave:** `neuroscan-chrome-v0.6.1.zip` (`chrome://extensions` → *Developer mode* → *Load unpacked*)
+
+### 3. CLI Scanner
+
+```bash
+git clone [https://github.com/setuju/neuroscan.git](https://github.com/setuju/neuroscan.git)
+cd neuroscan
+cp .env.example .env
+
+# Human-readable terminal audit
+./bin/scan "[https://www.w3.org/WAI/cognitive/](https://www.w3.org/WAI/cognitive/)"
+
+# Structured JSON output for CI/CD
+./bin/scan "[https://www.w3.org/WAI/cognitive/](https://www.w3.org/WAI/cognitive/)" --json
+```
+
+### 4. Self-Host Locally
+
+```bash
+php -S 127.0.0.1:8080 -t public
+# Open [http://127.0.0.1:8080](http://127.0.0.1:8080)
+```
+
+**Requirements:** PHP 8.1+ with `curl`, `sqlite3`, `dom`, `mbstring`. Zero Composer dependencies—pure PHP & SQLite.
+
+---
+
+## 📊 Benchmark: 11 of 15 Industry Sites Clean
 
 Tested across **15 real-world websites** (December 2026)—from W3C/GOV.UK accessibility benchmarks to modern SaaS & news portals:
 
@@ -95,74 +117,64 @@ Tested across **15 real-world websites** (December 2026)—from W3C/GOV.UK acces
 | `shopify.com` | **0** | 3 | 🟢 Clean |
 | `notion.so` | **0** | 3 | 🟢 Clean |
 | `wikipedia.org` | **0** | 3 | 🟢 Clean (wiki-aware) |
-| `linear.app` | **1** | 4 | 🔴 1 button(s) with no accessible name (`WCAG 4.1.2`) |
-| `vercel.com` | **1** | 4 | 🔴 Viewport disables zoom (user-scalable=no or maxi (`WCAG 1.4.4`) |
-| `kompas.com` | **2** | 8 | 🔴 11 <img> without alt attribute (`WCAG 1.1.1`) + 1 button(s) with no accessible name (`WCAG 4.1.2`) |
-| `nytimes.com` | **0** | 0 | 🟢 Clean |
+| `linear.app` | **1** | 4 | 🔴 1 button with no accessible name (`WCAG 4.1.2`) |
+| `vercel.com` | **1** | 4 | 🔴 Viewport disables zoom (`WCAG 1.4.4`) |
+| `kompas.com` | **2** | 8 | 🔴 11 `<img>` missing `alt` (`WCAG 1.1.1`) + 1 unnamed button (`WCAG 4.1.2`) |
+| `nytimes.com` | — | — | 🛑 Bot-protected (graceful `Scan Incomplete` page, no fake scores) |
+
+**Interpretation:**
+- **11/15 sites** (11 of 14 reachable sites) returned **0 FAIL**, including accessibility gold standards (W3C, GOV.UK, BBC, USDS, MDN, Deque, A11Y Project).
+- **3 genuine FAILs:** `linear.app` (1 button without accessible name), `vercel.com` (viewport zoom disabled), and `kompas.com` (11 images without `alt` + 1 unnamed button).
+- **1 bot-protected (`nytimes.com`):** Returns a WAF/anti-bot challenge page—NeuroScan explicitly flags `Scan Incomplete` rather than displaying misleading `0 FAIL` scores (and can still be audited live inside the browser using the **NeuroScan Browser Extension**).
+
 ---
 
 ## 🏗️ Architecture
 
-    neuroscan/
-    ├── bin/scan                  # CLI entry point
-    ├── public/                   # Web app (entry points + assets)
-    │   ├── index.php            # Landing
-    │   ├── scan.php             # Form + rate limit
-    │   ├── report.php           # Report renderer
-    │   └── ...
-    ├── src/
-    │   ├── Core/                # Config, Db, HttpFetcher (SSRF guard)
-    │   ├── Checkers/            # 7 specialized checkers
-    │   └── Scanner.php          # Orchestrator
-    ├── database/schema.sql      # SQLite schema
-    └── .github/                 # CI + issue templates
-
-**Stack:** PHP 8.1+, SQLite, vanilla HTML/CSS. Zero build step. Deploys to any shared host in 30 seconds.
+```text
+neuroscan/
+├── bin/scan                     # CLI entry point (text & --json)
+├── public/                      # Web application & assets
+│   ├── index.php                # Landing page + Browser Extension callout
+│   ├── scan.php                 # SSRF-guarded URL submission handler
+│   ├── report.php               # Shareable audit report renderer
+│   ├── methodology.php          # Peer-reviewed academic citations
+│   ├── how-to-use.php           # Web, Extension & CLI guide
+│   ├── interpret-results.php    # Severity & DevTools CDP guide
+│   ├── privacy.php              # Zero-tracking & extension privacy policy
+│   ├── terms.php                # Terms of service
+│   └── assets/                  # Unified SVG/PNG favicons & glassmorphic CSS
+├── src/
+│   ├── Core/                    # Config, Db, HttpFetcher (DNS/IP SSRF guard)
+│   ├── Checkers/                # 7 specialized neuro-accessibility checkers
+│   └── Scanner.php              # Audit orchestrator
+├── database/schema.sql          # SQLite schema
+└── .github/                     # CI workflows & issue templates
+```
 
 ---
 
-## 🔬 Methodology
+## 🔬 Peer-Reviewed Methodology
 
-Each checker is grounded in peer-reviewed research:
-
-| Checker | Foundation |
-|---|---|
+| Checker | Academic Foundation |
+| --- | --- |
 | **Reading Level** | [Flesch-Kincaid (1975)](https://apps.dtic.mil/sti/citations/ADA006655) · [SMOG (McLaughlin 1969)](https://doi.org/10.1080/00221058.1969.11956601) |
 | **Typography** | [Rello & Baeza-Yates (2013) ASSETS](https://doi.org/10.1145/2513383.2513447) · [Zorzi et al. (2012) PNAS](https://doi.org/10.1073/pnas.1205566109) |
-| **Motion Safety** | [WCAG 2.3.3](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) · [Pavlov (2014) JSEA](https://doi.org/10.4236/jsea.2014.72014) |
-| **Cognitive Load** | [Chandler & Sweller (1991)](https://doi.org/10.1207/s1532690xci0804_2) · [Tcherdakoff et al. (2025) CHIWORK](https://discovery.ucl.ac.uk/id/eprint/10209703/) |
+| **Motion Safety** | [WCAG 2.3.3](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) · [Wang & Jiang (2026) ACM](https://doi.org/10.1145/3821402.3830166) |
+| **Cognitive Load** | [Chandler & Sweller (1991)](https://doi.org/10.1207/s1532690xci0804_2) · [Tcherdakoff et al. (2025) ACM CHIWORK](https://discovery.ucl.ac.uk/id/eprint/10209703/) |
 | **Autistic Web Users** | [Raymaker et al. (2019) Autism in Adulthood](https://doi.org/10.1089/aut.2018.0020) · [Eraslan et al. (2019) BIT](https://doi.org/10.1080/0144929X.2018.1551933) |
 
-Full references with citations: [`methodology.php`](https://neuro.saturumah.net/methodology.php)
+Full citations: [`methodology.php`](https://neuro.saturumah.net/methodology.php)
 
 ---
 
-## 🛡️ Security
+## 🛡️ Security & Privacy
 
-**Security is not an afterthought.** NeuroScan is designed to scan untrusted user input without becoming a weapon.
+- 🚫 **Defense-in-Depth SSRF Guard:** User URLs are DNS-resolved and blocked against private/reserved IPv4 & IPv6 ranges (`127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16`, `::1`, `fc00::/7`) in both `scan.php` and `HttpFetcher`.
+- 🔐 **Zero Server-Side Script Execution:** Target HTML is parsed safely without executing third-party JavaScript, tracking cookies, or collecting user IP addresses.
+- 🔒 **Strict CSP & Path Hardening:** `script-src 'self'`, `frame-ancestors 'none'`, and strict `^[a-f0-9]{16}$` report ID validation.
 
-- 🚫 **SSRF protection** — all user URLs are DNS-resolved and validated against private/reserved IP blocks (`127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16`, `::1`, `fc00::/7`). **Defense in depth:** both `HttpFetcher` and `scan.php` enforce this.
-- 🔒 **Content-Security-Policy** — strict `script-src 'self'`, `frame-ancestors 'none'`, `object-src 'none'`
-- 🚫 **Sensitive files blocked** — `.env`, `.git/`, `composer.json`, `composer.lock`, `vendor/` all return 403
-- 🔐 **No code execution** — target HTML is parsed, never executed. No JS runtime, no shell.
-- 🎯 **Path traversal hardened** — job IDs validated against `^[a-f0-9]{16}$` before any file operation
-
-Full policy: [`SECURITY.md`](SECURITY.md)
-
----
-
-## 🧪 Development
-
-    # Lint all PHP
-    find . -name "*.php" -print0 | xargs -0 -n1 php -l
-
-    # Run benchmark (15 sites, ~2 min)
-    ./bin/scan "https://www.a11yproject.com/"
-
-**Code style:** PSR-12, `declare(strict_types=1)`, zero external deps.
-**Testing:** 15-site benchmark is the regression suite. Any change must keep 11/15 sites at 0 FAIL.
-
-Contributions welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Full policy: [`SECURITY.md`](SECURITY.md) · [`privacy.php`](https://neuro.saturumah.net/privacy.php)
 
 ---
 
@@ -170,23 +182,20 @@ Contributions welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 **AGPL-3.0-or-later** — see [`LICENSE`](LICENSE).
 
-Why AGPL? Because **accessibility tools should be accessible**. If you self-host NeuroScan as a service, share your improvements back.
+Accessibility tools should remain open and accessible to everyone.
 
 ---
 
 ## 👤 Author
 
-**Jack** — [SatuRumah.net](https://saturumah.net) · `Jack[at]SatuRumah[dot]Net`
+**jack** — [SatuRumah.net](https://saturumah.net) · `jack@saturumah.net`
 
-Built for [Hack4Service: AccessHack 2026](https://hack4service-neurohack.devpost.com/).
-
----
+Built for **[Hack4Service: AccessHack 2026](https://hack4service-neurohack.devpost.com/)**.
 
 <div align="center">
 
-### **1 in 5 people are neurodivergent.**
-### **Make your site kind to them.**
+### **1 in 5 people are neurodivergent. Make your site kind to them.**
 
-[🚀 Try NeuroScan](https://neuro.saturumah.net/) · [📖 Read the methodology](https://neuro.saturumah.net/methodology.php)
+[🚀 Launch Web Scanner](https://neuro.saturumah.net/) · [🧩 Get Browser Extension](https://github.com/setuju/neuroscan-ext) · [📖 Read Methodology](https://neuro.saturumah.net/methodology.php)
 
 </div>
