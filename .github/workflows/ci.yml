@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  php-lint:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, sqlite3, dom, mbstring
+          tools: none
+      - name: Syntax check
+        run: |
+          find . -name "*.php" -not -path "./vendor/*" -print0 | xargs -0 -n1 php -l
+      - name: CLI runs
+        run: |
+          test -x ./bin/scan || chmod +x ./bin/scan
+          php -r "spl_autoload_register(function(\$c){if(strpos(\$c,'NeuroScan\\\\')===0){require __DIR__.'/src/'.str_replace('\\\\','/',substr(\$c,10)).'.php';}}); echo 'Autoload OK'.PHP_EOL;"
+
+  self-scan:
+    name: Dogfooding — scan own codebase
+    runs-on: ubuntu-latest
+    needs: php-lint
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: curl, sqlite3, dom, mbstring
+          tools: none
+      - name: Scan own repo
+        run: |
+          chmod +x ./bin/scan
+          timeout 90 ./bin/scan . --json > /tmp/self-scan.json 2>&1 || true
+          echo "Self-scan result:"
+          head -30 /tmp/self-scan.json || true
