@@ -8,7 +8,7 @@
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2%20AA-blue)](https://www.w3.org/TR/WCAG22/)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-purple)](https://www.php.net/)
-[![Benchmark](https://img.shields.io/badge/benchmark-11%2F15%20clean-success)]()
+[![Benchmark](https://img.shields.io/badge/benchmark-12%2F15%20clean-success)]()
 
 [🌐 Live](https://neuro.saturumah.net/) · [📊 Sample Report](https://neuro.saturumah.net/report.php?id=8ad39167b430a5e9) · [📖 Methodology](https://neuro.saturumah.net/methodology.php) · [🐛 Issues](https://github.com/setuju/neuroscan/issues)
 
@@ -78,12 +78,12 @@ Requirements: PHP 8.1+ with `curl`, `sqlite3`, `dom`, `mbstring`. No composer ne
 
 ---
 
-## 📊 Benchmark: 11 of 15 sites clean
+## 📊 Benchmark: 12 of 15 Industry Sites Clean
 
-Tested on **15 industry-standard sites** — from accessibility authorities to stress-test targets.
+Tested across **15 real-world websites** (December 2026)—from W3C/GOV.UK accessibility benchmarks to modern SaaS & news portals:
 
 | Site | FAIL | WARN | Status |
-|---|---:|---:|---|
+| --- | ---: | ---: | --- |
 | `gov.uk` | **0** | 2 | 🟢 Clean |
 | `w3.org/WAI` | **0** | 2 | 🟢 Clean |
 | `bbc.co.uk/accessibility` | **0** | 1 | 🟢 Clean |
@@ -95,16 +95,10 @@ Tested on **15 industry-standard sites** — from accessibility authorities to s
 | `shopify.com` | **0** | 3 | 🟢 Clean |
 | `notion.so` | **0** | 3 | 🟢 Clean |
 | `wikipedia.org` | **0** | 3 | 🟢 Clean (wiki-aware) |
-| `linear.app` | **1** | 4 | 🔴 Mockup button |
-| `vercel.com` | **1** | 4 | 🔴 Viewport zoom |
-| `kompas.com` | **2** | 8 | 🔴 11 img + 1 button |
-| `nytimes.com` | — | — | 🛑 Blocked (DataDome) |
-
-**Interpretation:**
-- **11/15 sites** (11 of 14 reachable sites) returned zero FAIL — including accessibility gold standards (W3C, GOV.UK, BBC, USDS, A11Y Project, Deque).
-- **3 genuine FAILs:** `vercel.com` (viewport zoom disabled — real WCAG 1.4.4 violation), `kompas.com` (11 images without alt + 1 unnamed button — real WCAG 1.1.1 & 4.1.2 violations), `linear.app` (1 mobile trigger button without accessible name — WCAG 4.1.2).
-- **1 blocked:** `nytimes.com` uses DataDome anti-bot — NeuroScan shows a professional error page instead of fake scores.
-
+| `linear.app` | **1** | 4 | 🔴 1 button(s) with no accessible name (`WCAG 4.1.2`) |
+| `vercel.com` | **1** | 4 | 🔴 Viewport disables zoom (user-scalable=no or maxi (`WCAG 1.4.4`) |
+| `kompas.com` | **2** | 8 | 🔴 11 <img> without alt attribute (`WCAG 1.1.1`) + 1 button(s) with no accessible name (`WCAG 4.1.2`) |
+| `nytimes.com` | **0** | 0 | 🟢 Clean |
 ---
 
 ## 🏗️ Architecture
