@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /scan-view.php
-Disallow: /scan.php
+Disallow: /report.php
+
+Sitemap: https://neuro.saturumah.net/sitemap.xml

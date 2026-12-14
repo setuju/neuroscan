@@ -5,11 +5,11 @@ require 'includes/header.php';
 ?>
 <style>
   .ext-banner {
-    max-width: 800px;
-    margin: 1.5rem auto 0;
-    padding: 1.25rem 1.5rem;
+    max-width: 820px;
+    margin: 1.75rem auto 0;
+    padding: 1.4rem 1.75rem;
     border-radius: 1rem;
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    border: 1px solid rgba(56, 189, 248, 0.28);
     text-align: left;
     display: flex;
     flex-wrap: wrap;
@@ -17,33 +17,43 @@ require 'includes/header.php';
     justify-content: space-between;
     gap: 1.25rem;
   }
-  .ext-banner-info { flex: 1 1 360px; }
+  .ext-banner-info { flex: 1 1 380px; }
   .ext-eyebrow {
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent);
+    font-family: inherit;
+    font-size: 0.85rem;
     font-weight: 700;
-    margin-bottom: 0.35rem;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
   }
   .ext-banner-info p {
     margin: 0;
-    font-size: 0.95rem;
-    color: #cbd5e1;
-    line-height: 1.55;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--fg-muted);
+    line-height: 1.65;
+    max-width: none;
+  }
+  .ext-banner-info strong {
+    color: var(--fg);
+    font-weight: 600;
   }
   .ext-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.55rem;
     align-items: center;
   }
   .btn-chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.45rem 0.85rem;
-    font-size: 0.85rem;
+    gap: 0.4rem;
+    padding: 0.5rem 0.9rem;
+    font-family: inherit;
+    font-size: 0.92rem;
     font-weight: 600;
     border-radius: 0.6rem;
     background: rgba(255, 255, 255, 0.06);
@@ -53,10 +63,43 @@ require 'includes/header.php';
     transition: border-color 0.2s, background 0.2s, color 0.2s;
   }
   .btn-chip:hover {
-    background: rgba(56, 189, 248, 0.15);
+    background: rgba(56, 189, 248, 0.16);
     border-color: var(--accent);
     color: #fff;
   }
+
+  /* Unified Section Header so titles blend harmoniously with cards */
+  .section-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 2.5rem;
+  }
+  .section-kicker {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 0.28rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+  .section-header .section-title {
+    margin-bottom: 0.6rem;
+    font-size: 2rem;
+    letter-spacing: -0.015em;
+    color: #f8fafc;
+  }
+  .section-lead {
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--fg-muted);
+  }
+
   .steps-card {
     max-width: 820px;
     margin: 0 auto;
@@ -67,12 +110,12 @@ require 'includes/header.php';
     display: flex;
     align-items: flex-start;
     gap: 1.15rem;
-    margin-bottom: 1.35rem;
+    margin-bottom: 1.4rem;
   }
   .step-num {
-    background: rgba(56, 189, 248, 0.18);
+    background: rgba(56, 189, 248, 0.16);
     color: var(--accent);
-    border: 1px solid rgba(56, 189, 248, 0.35);
+    border: 1px solid rgba(56, 189, 248, 0.32);
     border-radius: 50%;
     width: 2.25rem;
     height: 2.25rem;
@@ -83,17 +126,21 @@ require 'includes/header.php';
     flex-shrink: 0;
   }
   .step-text {
+    color: var(--fg-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+    padding-top: 0.15rem;
+  }
+  .step-text strong {
     color: var(--fg);
-    font-size: 1.02rem;
-    line-height: 1.6;
-    padding-top: 0.2rem;
   }
   .steps-footer {
     text-align: center;
     padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     color: var(--fg-muted);
-    font-size: 0.96rem;
+    font-size: 0.98rem;
+    line-height: 1.65;
     margin-top: 1.5rem;
   }
 </style>
@@ -131,8 +178,15 @@ require 'includes/header.php';
   </div>
 </div>
 
-<div class="section">
-  <h2 class="section-title">What we check</h2>
+<section class="section" aria-labelledby="heading-check">
+  <div class="section-header">
+    <span class="section-kicker">8 Audit Layers</span>
+    <h2 id="heading-check" class="section-title">What we check</h2>
+    <p class="section-lead">
+      Every scan combines WCAG 2.2 AA fundamentals with W3C Cognitive Accessibility (COGA) rules to uncover barriers that automated tools often miss.
+    </p>
+  </div>
+
   <div class="cards-grid">
     <div class="card glass">
       <div class="card-icon">♿</div>
@@ -175,10 +229,17 @@ require 'includes/header.php';
       <p>Reads the browser Accessibility Tree (<code>AXTree</code>) and tests reduced motion live inside your active tab.</p>
     </div>
   </div>
-</div>
+</section>
 
-<div class="section">
-  <h2 class="section-title">How it works</h2>
+<section class="section" aria-labelledby="heading-works">
+  <div class="section-header">
+    <span class="section-kicker">Simple &amp; Private Workflow</span>
+    <h2 id="heading-works" class="section-title">How it works</h2>
+    <p class="section-lead">
+      Audit public websites on the web or inspect dynamic apps locally inside your browser—with zero third-party tracking.
+    </p>
+  </div>
+
   <div class="steps-card glass">
     <div class="step-row">
       <div class="step-num">1</div>
@@ -200,5 +261,5 @@ require 'includes/header.php';
       <strong style="color: var(--fg);">Why different minds matter:</strong> Standard tools miss ADHD, autism, and dyslexia needs. We bridge WCAG 2.2 with W3C COGA.
     </div>
   </div>
-</div>
+</section>
 <?php require 'includes/footer.php'; ?>
