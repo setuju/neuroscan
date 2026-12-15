@@ -200,6 +200,14 @@ Built for **[Hack4Service: AccessHack 2026](https://hack4service-neurohack.devpo
 
 </div>
 
+## Video Demo
+
+Watch the full NeuroScan walkthrough (Web Scanner, Microsoft Edge & Firefox Extensions, and Chromium DevTools CDP 1.3 AXTree) on YouTube:
+
+[![NeuroScan — Open-Source Neurodivergent Accessibility Scanner Demo](https://img.youtube.com/vi/y8A15q-zzTc/maxresdefault.jpg)](https://www.youtube.com/watch?v=y8A15q-zzTc)
+
+* **YouTube Video Demo:** [https://www.youtube.com/watch?v=y8A15q-zzTc](https://www.youtube.com/watch?v=y8A15q-zzTc)
+
 ## Install & Try NeuroScan
 
 * **Web Scanner (Instant & Free):** [https://neuro.saturumah.net/](https://neuro.saturumah.net/)

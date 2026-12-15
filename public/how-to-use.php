@@ -29,6 +29,12 @@ require 'includes/header.php';
       <code style="font-size: 0.92rem;">php bin/scan https://example.com --json</code>
     </div>
 
+        <h2>Video Walkthrough</h2>
+    <p>Prefer a quick visual overview? Watch our 2-minute walkthrough covering the Web Scanner, Microsoft Edge &amp; Firefox extensions, and Chromium DevTools <code>CDP 1.3</code> Accessibility Tree auditing:</p>
+    <div class="fix-hint" style="margin-bottom: 1.5rem;">
+      <a href="https://www.youtube.com/watch?v=y8A15q-zzTc" target="_blank" rel="noopener noreferrer" style="font-weight: 700;">&#9654; Watch NeuroScan Video Demo on YouTube &nearr;</a>
+    </div>
+
     <h2>Who is this for?</h2>
     <ul>
       <li><strong>Developers &amp; Designers:</strong> Catch cognitive, sensory, and WCAG 2.2 barriers before launch.</li>
