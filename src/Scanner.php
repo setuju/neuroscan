@@ -65,8 +65,10 @@ final class Scanner
             stripos($body, 'Checking your browser before accessing') !== false
         );
 
-        // Soft-Block heuristic: halaman terlihat valid tapi sangat kecil/empty
-        if (!$isBlocked && $bodyLen < 5000 && $textLen < 300 && $linkCount <= 3) {
+        $isLocalFile = str_starts_with($url, 'file://') || (is_file($url) && !preg_match('#^https?://#i', $url));
+
+        // Soft-Block heuristic: halaman terlihat valid tapi sangat kecil/empty (skip for local test HTML)
+        if (!$isBlocked && !$isLocalFile && $bodyLen < 5000 && $textLen < 300 && $linkCount <= 3) {
             $isBlocked = true;
         }
 

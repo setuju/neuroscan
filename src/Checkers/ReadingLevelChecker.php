@@ -249,4 +249,49 @@ final class ReadingLevelChecker extends AbstractChecker
 
         return trim($text);
     }
+
+    private function countSyllables(string $text): int
+    {
+        $words = preg_split('/[^\p{L}]+/u', mb_strtolower($text, 'UTF-8'), -1, PREG_SPLIT_NO_EMPTY);
+        if (!$words) {
+            return 1;
+        }
+        $total = 0;
+        foreach ($words as $w) {
+            $total += $this->syllablesIn($w);
+        }
+        return max(1, $total);
+    }
+
+    private function syllablesIn(string $word): int
+    {
+        $clean = preg_replace('/[^a-zA-Zàáâãäåçèéêëìíîïñòóôõöùúûüýÿ]/u', '', mb_strtolower($word, 'UTF-8')) ?? '';
+        if ($clean === '') {
+            return 1;
+        }
+        if (mb_strlen($clean, 'UTF-8') <= 3) {
+            return 1;
+        }
+        $clean = preg_replace('/(?:[^laeiouy]es|ed|[^laeiouy]e)$/u', '', $clean) ?? $clean;
+        $clean = preg_replace('/^y/u', '', $clean) ?? $clean;
+        preg_match_all('/[aeiouyàáâãäåèéêëìíîïòóôõöùúûü]+/iu', $clean, $matches);
+        $count = count($matches[0]);
+        return max(1, $count);
+    }
+
+    private function findJargon(string $text): array
+    {
+        $jargonTerms = [
+            'paradigm', 'synergy', 'leverage', 'disruptive', 'bandwidth',
+            'holistic', 'scalable', 'idempotent', 'telemetry', 'heuristic',
+            'polymorphism', 'asynchronous', 'serialization', 'orchestration',
+        ];
+        $found = [];
+        foreach ($jargonTerms as $term) {
+            if (preg_match('/\b' . preg_quote($term, '/') . '\b/iu', $text)) {
+                $found[] = $term;
+            }
+        }
+        return $found;
+    }
 }

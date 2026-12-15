@@ -11,6 +11,8 @@ spl_autoload_register(function ($class) {
 $url = null;
 $htmlFile = null;
 $format = 'text';
+$summaryOnly = false;
+$strict = false;
 
 // Skip script name ($argv[0])
 foreach (array_slice($argv, 1) as $arg) {
@@ -18,6 +20,10 @@ foreach (array_slice($argv, 1) as $arg) {
         $format = 'json';
     } elseif ($arg === '--sarif') {
         $format = 'sarif';
+    } elseif ($arg === '--summary-only') {
+        $summaryOnly = true;
+    } elseif ($arg === '--strict') {
+        $strict = true;
     } elseif (str_starts_with($arg, '--format=')) {
         $candidate = strtolower(trim(substr($arg, 9)));
         if (in_array($candidate, ['text', 'json', 'sarif'], true)) {
@@ -36,9 +42,9 @@ foreach (array_slice($argv, 1) as $arg) {
 }
 
 if ($url === null && $htmlFile === null) {
-    fwrite(STDERR, "Usage: bin/scan <url> [--json|--sarif|--format=sarif]\n");
-    fwrite(STDERR, "       bin/scan --html=<file.html> [--json|--sarif|--format=sarif]\n");
-    fwrite(STDERR, "Example: bin/scan https://example.com --sarif\n");
+    fwrite(STDERR, "Usage: bin/scan <url> [--json|--sarif|--format=sarif] [--summary-only] [--strict]\n");
+    fwrite(STDERR, "       bin/scan --html=<file.html> [--json|--sarif|--format=sarif] [--summary-only] [--strict]\n");
+    fwrite(STDERR, "Example: bin/scan https://example.com --summary-only\n");
     exit(1);
 }
 
@@ -60,30 +66,43 @@ if ($format === 'json') {
     $sarif = \NeuroScan\Core\SarifExporter::fromScanResult($result, (string)$url);
     echo json_encode($sarif, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n";
 } else {
-    echo "\n🔍 NeuroScan: {$url}\n\n";
-    echo "Summary: {$result['summary']['fails']} FAIL, {$result['summary']['warns']} WARN, {$result['summary']['passes']} PASS\n\n";
-    foreach ($result['results'] as $checker => $checks) {
-        echo "── {$checker} ──\n";
-        foreach ($checks as $c) {
-            $icon = match($c['status']) {
-                'FAIL' => '❌',
-                'WARN' => '⚠️ ',
-                'PASS' => '✅',
-                'SKIP' => '⏭️ ',
-                default => '  ',
-            };
-            echo "  {$icon} [{$c['status']}] {$c['message']}\n";
-            if (!empty($c['wcag'])) echo "       WCAG: {$c['wcag']}\n";
-            if (!empty($c['fix'])) echo "       Fix:  {$c['fix']}\n";
-            if (!empty($c['details']['list'])) {
-                foreach (array_slice($c['details']['list'], 0, 5) as $item) {
-                    echo "         • {$item}\n";
-                }
-                if (($c['details']['total'] ?? 0) > 5) {
-                    echo "         ... and " . ($c['details']['total'] - 5) . " more\n";
+    $fails = (int)($result['summary']['fails'] ?? 0);
+    $warns = (int)($result['summary']['warns'] ?? 0);
+    $passes = (int)($result['summary']['passes'] ?? 0);
+    $status = (string)($result['summary']['status'] ?? 'OK');
+
+    if ($summaryOnly) {
+        echo "NeuroScan [{$status}] {$url} -> FAIL: {$fails}, WARN: {$warns}, PASS: {$passes}\n";
+    } else {
+        echo "\n🔍 NeuroScan: {$url}\n\n";
+        echo "Summary: {$fails} FAIL, {$warns} WARN, {$passes} PASS\n\n";
+        foreach ($result['results'] as $checker => $checks) {
+            echo "── {$checker} ──\n";
+            foreach ($checks as $c) {
+                $icon = match($c['status']) {
+                    'FAIL' => '❌',
+                    'WARN' => '⚠️ ',
+                    'PASS' => '✅',
+                    'SKIP' => '⏭️ ',
+                    default => '  ',
+                };
+                echo "  {$icon} [{$c['status']}] {$c['message']}\n";
+                if (!empty($c['wcag'])) echo "       WCAG: {$c['wcag']}\n";
+                if (!empty($c['fix'])) echo "       Fix:  {$c['fix']}\n";
+                if (!empty($c['details']['list'])) {
+                    foreach (array_slice($c['details']['list'], 0, 5) as $item) {
+                        echo "         • {$item}\n";
+                    }
+                    if (($c['details']['total'] ?? 0) > 5) {
+                        echo "         ... and " . ($c['details']['total'] - 5) . " more\n";
+                    }
                 }
             }
+            echo "\n";
         }
-        echo "\n";
     }
+}
+
+if ($strict && (($result['summary']['fails'] ?? 0) > 0 || ($result['summary']['status'] ?? '') === 'ERROR')) {
+    exit(1);
 }
