@@ -4,7 +4,7 @@
 
 ## Ecosystem
 - **Web Scanner (`https://neuro.saturumah.net/`)**: Instant, zero-install URL audits with shareable reports and copy-paste HTML/CSS fixes (supports `?url=` query pre-fill).
-- **Browser Extension v0.6.1 (`https://github.com/setuju/neuroscan-ext`)**: Cross-browser extension for Firefox, Edge, and Chrome that inspects live computed styles, SPAs, authenticated pages, and uses Chrome DevTools Protocol (`CDP 1.3`) to inspect `Accessibility.getFullAXTree` and emulate `prefers-reduced-motion`.
+- **Browser Extension v0.6.1 (`https://github.com/setuju/neuroscan-ext`)**: Cross-browser extension published on Microsoft Edge Add-ons (https://microsoftedge.microsoft.com/addons/detail/neuroscan-%E2%80%94-neurodivergen/jngjjggekhoplbcomalofnoogcmjklaa) and listed on Firefox Add-ons (https://addons.mozilla.org/en-US/addon/neuroscan-neurodivergent/) that inspects live computed styles, SPAs, authenticated pages, and uses Chrome DevTools Protocol (`CDP 1.3`) to inspect `Accessibility.getFullAXTree` and emulate `prefers-reduced-motion`.
 - **CLI Scanner (`./bin/scan`)**: Zero-dependency PHP 8.1+ terminal scanner supporting human-readable reports and structured `--json` output for CI/CD pipelines.
 
 ## What NeuroScan Checks (8 Audit Layers)
