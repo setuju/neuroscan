@@ -27,10 +27,26 @@ jobs:
       - name: Syntax check
         run: |
           find . -name "*.php" -not -path "./vendor/*" -print0 | xargs -0 -n1 php -l
-      - name: CLI runs
+      - name: CLI runs & SARIF validation
         run: |
           test -x ./bin/scan || chmod +x ./bin/scan
           php -r "spl_autoload_register(function(\$c){if(strpos(\$c,'NeuroScan\\\\')===0){require __DIR__.'/src/'.str_replace('\\\\','/',substr(\$c,10)).'.php';}}); echo 'Autoload OK'.PHP_EOL;"
+          TMP_HTML=$(mktemp --suffix=.html)
+          TMP_SARIF=$(mktemp --suffix=.sarif)
+          cat << 'HTML' > "$TMP_HTML"
+          <!DOCTYPE html><html lang="en"><head><title>Sample</title></head><body><main><h1>Hello</h1><p>Short clear sentence for testing.</p></main></body></html>
+          HTML
+          php ./bin/scan --html="$TMP_HTML" --sarif > "$TMP_SARIF"
+          php -r '
+            $raw = file_get_contents($argv[1]);
+            $data = json_decode($raw, true);
+            if (!is_array($data) || ($data["version"] ?? "") !== "2.1.0" || empty($data["runs"][0]["tool"]["driver"]["rules"]) && !array_key_exists("results", $data["runs"][0])) {
+              fwrite(STDERR, "Invalid SARIF 2.1.0 structure\n");
+              exit(1);
+            }
+            echo "SARIF 2.1.0 valid (" . count($data["runs"][0]["results"]) . " findings)\n";
+          ' "$TMP_SARIF"
+          rm -f "$TMP_HTML" "$TMP_SARIF"
 
   self-scan:
     name: Dogfooding — scan own codebase

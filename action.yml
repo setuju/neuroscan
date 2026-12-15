@@ -1,0 +1,57 @@
+name: "NeuroScan Neurodivergent Accessibility Scan"
+description: "Audit web pages or static HTML files for WCAG 2.2 AA and W3C Cognitive Accessibility (ADHD, autism, dyslexia) and emit SARIF 2.1.0."
+author: "Hardin Parhusip (setuju)"
+branding:
+  icon: "eye"
+  color: "blue"
+
+inputs:
+  url:
+    description: "Target URL to audit (mutually exclusive with html-file)"
+    required: false
+    default: ""
+  html-file:
+    description: "Path to a local HTML file to audit"
+    required: false
+    default: ""
+  sarif-file:
+    description: "Output path for generated SARIF 2.1.0 report"
+    required: false
+    default: "neuroscan.sarif"
+  fail-on-error:
+    description: "Exit with code 1 when FAIL findings are detected (true/false)"
+    required: false
+    default: "false"
+
+outputs:
+  sarif-file:
+    description: "Path to the generated SARIF report file"
+    value: ${{ steps.run_scan.outputs.sarif_path }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run NeuroScan CLI (SARIF)
+      id: run_scan
+      shell: bash
+      env:
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_HTML_FILE: ${{ inputs.html-file }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+        INPUT_FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
+      run: |
+        set -euo pipefail
+        ACTION_DIR="${{ github.action_path }}"
+        if [ -n "$INPUT_HTML_FILE" ]; then
+          php "$ACTION_DIR/bin/scan" --html="$INPUT_HTML_FILE" --sarif > "$INPUT_SARIF_FILE"
+        elif [ -n "$INPUT_URL" ]; then
+          php "$ACTION_DIR/bin/scan" "$INPUT_URL" --sarif > "$INPUT_SARIF_FILE"
+        else
+          echo "Error: Either 'url' or 'html-file' must be provided." >&2
+          exit 1
+        fi
+        echo "sarif_path=$INPUT_SARIF_FILE" >> "$GITHUB_OUTPUT"
+        if [ "$INPUT_FAIL_ON_ERROR" = "true" ] && grep -q '"level": "error"' "$INPUT_SARIF_FILE"; then
+          echo "NeuroScan reported FAIL (error) findings in $INPUT_SARIF_FILE." >&2
+          exit 1
+        fi

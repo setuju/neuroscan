@@ -10,11 +10,23 @@ spl_autoload_register(function ($class) {
 
 $url = null;
 $htmlFile = null;
-$jsonFlag = in_array('--json', $argv, true);
+$format = 'text';
 
 // Skip script name ($argv[0])
 foreach (array_slice($argv, 1) as $arg) {
-    if (str_starts_with($arg, '--html=')) {
+    if ($arg === '--json') {
+        $format = 'json';
+    } elseif ($arg === '--sarif') {
+        $format = 'sarif';
+    } elseif (str_starts_with($arg, '--format=')) {
+        $candidate = strtolower(trim(substr($arg, 9)));
+        if (in_array($candidate, ['text', 'json', 'sarif'], true)) {
+            $format = $candidate;
+        } else {
+            fwrite(STDERR, "Unsupported format: {$candidate} (use text, json, or sarif)\n");
+            exit(1);
+        }
+    } elseif (str_starts_with($arg, '--html=')) {
         $htmlFile = substr($arg, 7);
     } elseif (str_starts_with($arg, '--')) {
         continue;
@@ -24,9 +36,9 @@ foreach (array_slice($argv, 1) as $arg) {
 }
 
 if ($url === null && $htmlFile === null) {
-    fwrite(STDERR, "Usage: bin/scan <url> [--json]\n");
-    fwrite(STDERR, "       bin/scan --html=<file.html> [--json]\n");
-    fwrite(STDERR, "Example: bin/scan https://example.com --json\n");
+    fwrite(STDERR, "Usage: bin/scan <url> [--json|--sarif|--format=sarif]\n");
+    fwrite(STDERR, "       bin/scan --html=<file.html> [--json|--sarif|--format=sarif]\n");
+    fwrite(STDERR, "Example: bin/scan https://example.com --sarif\n");
     exit(1);
 }
 
@@ -42,8 +54,11 @@ $config = new \NeuroScan\Core\Config(__DIR__ . '/../.env');
 $scanner = new \NeuroScan\Scanner($config);
 $result = $scanner->scan($url);
 
-if ($jsonFlag) {
+if ($format === 'json') {
     echo json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n";
+} elseif ($format === 'sarif') {
+    $sarif = \NeuroScan\Core\SarifExporter::fromScanResult($result, (string)$url);
+    echo json_encode($sarif, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n";
 } else {
     echo "\n🔍 NeuroScan: {$url}\n\n";
     echo "Summary: {$result['summary']['fails']} FAIL, {$result['summary']['warns']} WARN, {$result['summary']['passes']} PASS\n\n";
