@@ -12,6 +12,7 @@ use NeuroScan\Checkers\MotionChecker;
 use NeuroScan\Checkers\TypographyChecker;
 use NeuroScan\Checkers\ColorSensoryChecker;
 use NeuroScan\Checkers\PredictabilityChecker;
+use NeuroScan\Checkers\CmsFrameworkChecker;
 
 final class Scanner
 {
@@ -91,6 +92,7 @@ final class Scanner
             new TypographyChecker($page['body'], $url),
             new ColorSensoryChecker($page['body'], $url),
             new PredictabilityChecker($page['body'], $url),
+            new CmsFrameworkChecker($page['body'], $url),
         ];
 
         $results = [];
