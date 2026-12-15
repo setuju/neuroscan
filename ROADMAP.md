@@ -9,15 +9,19 @@ This roadmap tracks planned milestones after the core engine (`v0.5.0` benchmark
 ---
 
 ## Milestone 1: `v0.7.0` — Automated CI/CD & GitHub Code Scanning (SARIF)
-- **CLI SARIF 2.1.0 Formatter:** Add `--format=sarif` (alongside existing CLI/JSON output) mapping `FAIL` findings to `error` and `WARN` findings to `warning` with rule IDs, WCAG/COGA references, and remediation hints.
-- **GitHub Action (`action.yml`):** Provide a lightweight GitHub Action to scan target URLs or static HTML artifacts in CI workflows and publish `neuroscan.sarif` to GitHub Code Scanning / PR annotations.
-- **CI Regression Gate:** Extend `.github/workflows` matrix checks to validate SARIF schema structure and benchmark invariants.
+- **CLI SARIF 2.1.0 Formatter:** Add `--format=sarif` / `--sarif` (alongside existing CLI/JSON output) mapping `FAIL` findings to `error` and `WARN` findings to `warning` with rule IDs, WCAG/COGA references, and remediation hints.
+- **GitHub Action (`action.yml`):** Provide a composite GitHub Action to scan target URLs or static HTML artifacts in CI workflows and emit a SARIF report for GitHub Code Scanning / PR annotations.
+- **CI Regression Gate:** Extend `.github/workflows/ci.yml` to validate SARIF 2.1.0 structure in automated runs.
 
 ## Milestone 2: `v0.8.0` — CMS & Framework Heuristics
-- **WordPress & Gutenberg Rules:** Detect dense link clusters in query/navigation blocks, missing accessible labels on theme controls, and long unsegmented prose blocks in `wp-block-*` structures.
-- **Component Library & SPA Heuristics:** Flag non-native interactive elements (such as `<div role="button">` without keyboard support), focus/modal traps, and icon-only controls lacking visible/accessible labels.
-- **Actionable Fix Snippets:** Pair framework-specific findings with copy-paste HTML, CSS, or ARIA remediation examples.
+- **WordPress & Gutenberg Rules:** Detect dense link clusters in `wp-block-*` blocks and long unsegmented prose blocks (>260 words without headings/lists).
+- **Component Library & SPA Heuristics:** Flag non-native interactive elements (`role="button"` or `role="link"` on `<div>`/`<span>` lacking keyboard `tabindex` or accessible labels).
+- **Actionable Fix Snippets:** Pair framework-specific findings with concrete HTML, CSS, or ARIA remediation advice.
 
 ## Milestone 3: `v0.9.0` — Broader Multilingual Readability & Chrome Web Store
-- **Multilingual Readability (`ES`, `JA`, `DE`):** Expand localized UI strings and readability scoring beyond English (`en`), Indonesian (`id`), and Malay (`ms`) to Spanish (`es`), Japanese (`ja` — character density, kanji ratio, and sentence boundary segmentation), and German (`de` — compound word calibration).
-- **Chrome Web Store Listing:** Publish the Chromium Manifest V3 package on the Chrome Web Store with clear privacy disclosures matching `neuroscan-ext` `v0.6.1`.
+- **Multilingual Readability (`ES`, `JA`, `DE` + Indonesian Parity):** Expand readability formulas and localized guidance across English (`en`), Indonesian (`id`), Malay (`ms`), Spanish (`es`), Japanese (`ja`), and German (`de`).
+- **Chrome Web Store Listing:** Publish the Chromium Manifest V3 build on the Chrome Web Store alongside Microsoft Edge Add-ons and Firefox Add-ons (AMO).
+
+## Milestone 4: Post-Build Polish, Add-on Sync & Devpost Update
+- **Firefox & Edge Add-ons Sync:** Update listing descriptions, screenshots, and release notes on Microsoft Edge Add-ons and Firefox Add-ons (AMO) once `v0.7.0`–`v0.9.0` features land.
+- **Devpost Project Update:** Refresh the Devpost submission write-up, gallery/roadmap notes, and demo links to reflect the completed milestones.
