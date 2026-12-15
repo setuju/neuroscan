@@ -20,7 +20,7 @@ final class CmsFrameworkChecker extends AbstractChecker
             $ariaLabel = trim($el->getAttribute('aria-label'));
             $ariaLabelledBy = trim($el->getAttribute('aria-labelledby'));
             $text = trim(preg_replace('/\s+/', ' ', $el->textContent));
-            if ($tabIndex === '' || ($text === '' && $ariaLabel === '' && $ariaLabelledBy === '')) {
+            if (!preg_match('/^-?[0-9]+$/', $tabIndex) || ($text === '' && $ariaLabel === '' && $ariaLabelledBy === '')) {
                 $cls = trim($el->getAttribute('class'));
                 $role = trim($el->getAttribute('role'));
                 $nonNative[] = "<{$el->tagName} role=\"{$role}\"" . ($cls !== '' ? " class=\"{$cls}\"" : '') . ">";
