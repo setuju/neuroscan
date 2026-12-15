@@ -199,3 +199,9 @@ Built for **[Hack4Service: AccessHack 2026](https://hack4service-neurohack.devpo
 [🚀 Launch Web Scanner](https://neuro.saturumah.net/) · [🧩 Get Browser Extension](https://github.com/setuju/neuroscan-ext) · [📖 Read Methodology](https://neuro.saturumah.net/methodology.php)
 
 </div>
+
+## Install & Try NeuroScan
+
+* **Web Scanner (Instant & Free):** [https://neuro.saturumah.net/](https://neuro.saturumah.net/)
+* **Microsoft Edge Add-ons (Published v0.6.1):** [Install from Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/neuroscan-%E2%80%94-neurodivergen/jngjjggekhoplbcomalofnoogcmjklaa)
+* **Firefox Add-ons / AMO (v0.6.1):** [View on Firefox Add-ons](https://addons.mozilla.org/en-US/addon/neuroscan-neurodivergent/)
