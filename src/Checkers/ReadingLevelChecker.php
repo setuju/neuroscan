@@ -20,13 +20,13 @@ final class ReadingLevelChecker extends AbstractChecker
 
         $lang = $this->detectLanguage($text);
 
-        if ($lang === 'ja') {
-            $this->evaluateJapanese($text);
+        if (in_array($lang, ['ja', 'zh', 'ko'], true)) {
+            $this->evaluateCjk($text, $lang);
             return $this->results;
         }
 
         $words = max(1, str_word_count($text));
-        $sentences = max(1, preg_match_all('#[.!?。！？]+[\s"\'»”\)]?#u', $text));
+        $sentences = max(1, preg_match_all('#[.!?。！？؟]+[\s"\'»”\)\]]?#u', $text));
         $syllables = max(1, $this->countSyllables($text));
 
         $readingEase = 206.835 - (1.015 * ($words / $sentences)) - (84.6 * ($syllables / $words));
@@ -35,6 +35,7 @@ final class ReadingLevelChecker extends AbstractChecker
         $isIndoMalay = in_array($lang, ['id', 'ms'], true);
         $isGerman = ($lang === 'de');
         $isSpanish = ($lang === 'es');
+        $isRomanceOrAr = in_array($lang, ['fr', 'pt', 'ar'], true);
 
         $polysyllables = 0;
         $wordList = preg_split('/[^\p{L}\p{N}-]+/u', mb_strtolower($text, 'UTF-8'), -1, PREG_SPLIT_NO_EMPTY);
@@ -56,12 +57,14 @@ final class ReadingLevelChecker extends AbstractChecker
         $passThreshold = match ($lang) {
             'id', 'ms' => 15.0,
             'de' => 25.0,
+            'fr', 'pt', 'ar' => 35.0,
             'es' => 45.0,
             default => 50.0,
         };
         $warnThreshold = match ($lang) {
             'id', 'ms' => -25.0,
             'de' => -10.0,
+            'fr', 'pt', 'ar' => 5.0,
             'es' => 20.0,
             default => 45.0,
         };
@@ -70,7 +73,7 @@ final class ReadingLevelChecker extends AbstractChecker
         $langTag = strtoupper($lang);
         if ($readingEase >= $passThreshold) {
             $this->add('PASS', "Readability OK [{$langTag}]: Flesch = {$readingEase}", [], 'low', '', '');
-        } elseif ($readingEase >= $warnThreshold || $isShortSentences || $isIndoMalay || $isGerman || $isSpanish) {
+        } elseif ($readingEase >= $warnThreshold || $isShortSentences || $isIndoMalay || $isGerman || $isSpanish || $isRomanceOrAr) {
             $this->add(
                 'WARN',
                 "Readability moderately difficult [{$langTag}]: Flesch = {$readingEase} (Contains technical/complex terms)",
@@ -101,7 +104,7 @@ final class ReadingLevelChecker extends AbstractChecker
             $this->add('PASS', "Average sentence length: {$avgWordsPerSentence} words (good)", [], 'low');
         }
 
-        $sentenceList = preg_split('/[.!?。！？]+/u', $text);
+        $sentenceList = preg_split('/[.!?。！？؟]+/u', $text);
         $maxWords = 0;
         foreach ($sentenceList as $s) {
             $trimmedS = trim($s);
@@ -128,12 +131,21 @@ final class ReadingLevelChecker extends AbstractChecker
             $htmlLang = strtolower(substr($m[1], 0, 2));
         }
 
-        if (in_array($htmlLang, ['en', 'id', 'ms', 'es', 'ja', 'de'], true)) {
+        if (in_array($htmlLang, ['en', 'id', 'ms', 'es', 'ja', 'de', 'zh', 'ko', 'fr', 'pt', 'ar'], true)) {
             return $htmlLang;
         }
 
+        if (preg_match('/[\x{AC00}-\x{D7AF}]/u', $text)) {
+            return 'ko';
+        }
         if (preg_match('/[\x{3040}-\x{309F}\x{30A0}-\x{30FF}]/u', $text)) {
             return 'ja';
+        }
+        if (preg_match('/[\x{0600}-\x{06FF}]/u', $text)) {
+            return 'ar';
+        }
+        if (preg_match('/[\x{4E00}-\x{9FFF}]/u', $text)) {
+            return 'zh';
         }
         if (preg_match_all('/\b(yang|dan|dengan|untuk|dalam|dari|ini|itu|pada|tidak)\b/iu', $text) >= 5) {
             return 'id';
@@ -144,11 +156,17 @@ final class ReadingLevelChecker extends AbstractChecker
         if (preg_match_all('/\b(der|die|das|und|mit|für|ist|ein|eine|nicht)\b/iu', $text) >= 6) {
             return 'de';
         }
+        if (preg_match_all('/\b(le|la|les|des|pour|avec|dans|une|est|pas)\b/iu', $text) >= 6) {
+            return 'fr';
+        }
+        if (preg_match_all('/\b(o|a|os|as|para|com|por|uma|não|em)\b/iu', $text) >= 6) {
+            return 'pt';
+        }
 
         return 'en';
     }
 
-    private function evaluateJapanese(string $text): void
+    private function evaluateCjk(string $text, string $lang): void
     {
         $sentences = max(1, preg_match_all('/[。！？.!?]+/u', $text));
         $compact = preg_replace('/[\s。、！？.,!?:;「」『』（）\(\)\[\]]+/u', '', $text) ?? '';
@@ -159,32 +177,38 @@ final class ReadingLevelChecker extends AbstractChecker
         $kanjiCount = count($kanjiMatches[0]);
         $kanjiRatio = round(($kanjiCount / $charUnits) * 100, 1);
 
-        if ($avgCharsPerSentence <= 55.0 && $kanjiRatio <= 45.0) {
+        $langTag = strtoupper($lang);
+        $maxPassChars = ($lang === 'zh') ? 45.0 : 55.0;
+        $maxWarnChars = ($lang === 'zh') ? 75.0 : 85.0;
+        $maxPassRatio = ($lang === 'ko') ? 25.0 : 45.0;
+        $maxWarnRatio = ($lang === 'ko') ? 40.0 : 60.0;
+
+        if ($avgCharsPerSentence <= $maxPassChars && $kanjiRatio <= $maxPassRatio) {
             $this->add(
                 'PASS',
-                "Readability OK [JA]: {$avgCharsPerSentence} chars/sentence, {$kanjiRatio}% kanji density",
+                "Readability OK [{$langTag}]: {$avgCharsPerSentence} chars/sentence, {$kanjiRatio}% han/kanji density",
                 [],
                 'low',
                 '',
                 ''
             );
-        } elseif ($avgCharsPerSentence <= 85.0 && $kanjiRatio <= 60.0) {
+        } elseif ($avgCharsPerSentence <= $maxWarnChars && $kanjiRatio <= $maxWarnRatio) {
             $this->add(
                 'WARN',
-                "Readability moderately dense [JA]: {$avgCharsPerSentence} chars/sentence ({$kanjiRatio}% kanji)",
+                "Readability moderately dense [{$langTag}]: {$avgCharsPerSentence} chars/sentence ({$kanjiRatio}% han/kanji)",
                 [],
                 'medium',
                 '',
-                'Break long Japanese sentences with periods (。) and balance dense kanji compounds with kana or furigana.'
+                'Break long sentences into shorter clauses and keep text structured with clear headings.'
             );
         } else {
             $this->add(
                 'FAIL',
-                "Readability too dense [JA]: {$avgCharsPerSentence} chars/sentence ({$kanjiRatio}% kanji)",
+                "Readability too dense [{$langTag}]: {$avgCharsPerSentence} chars/sentence ({$kanjiRatio}% han/kanji)",
                 [],
                 'high',
                 '',
-                'Split into shorter sentences (。) and reduce heavy kanji density where possible.'
+                'Split into shorter sentences and reduce dense character blocks where possible.'
             );
         }
     }
@@ -204,7 +228,7 @@ final class ReadingLevelChecker extends AbstractChecker
         foreach ($xpath->query('.//p | .//blockquote | .//li[not(.//ul) and not(.//ol)]', $root) as $block) {
             $blockText = trim(preg_replace('/\s+/u', ' ', $block->textContent));
             if (mb_strlen($blockText, 'UTF-8') < 12) continue;
-            if (!preg_match('/[.!?。！？]$/u', $blockText)) $blockText .= '.';
+            if (!preg_match('/[.!?。！？؟]$/u', $blockText)) $blockText .= '.';
             $text .= $blockText . ' ';
         }
 
@@ -217,7 +241,7 @@ final class ReadingLevelChecker extends AbstractChecker
                 $raw = trim(preg_replace('/\s+/u', ' ', $body->textContent));
                 if (mb_strlen($raw, 'UTF-8') > 20) {
                     $raw = preg_replace('/\s{2,}/u', '. ', $raw);
-                    if (!preg_match('/[.!?。！？]$/u', $raw)) $raw .= '.';
+                    if (!preg_match('/[.!?。！？؟]$/u', $raw)) $raw .= '.';
                     $text = $raw;
                 }
             }
