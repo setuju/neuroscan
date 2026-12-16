@@ -22,3 +22,4 @@ error_log
 /build/
 /dist/
 docs/devpost-media/render-work/
+public/.htaccess
