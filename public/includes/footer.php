@@ -116,6 +116,8 @@
         <ul class="footer-links">
           <li><a href="/privacy.php">Privacy Policy</a></li>
           <li><a href="/terms.php">Terms of Service</a></li>
+          <li><a href="/eula.php">EULA</a></li>
+          <li><a href="/license.php">License (AGPL-3.0)</a></li>
           <li><a href="/sitemap.xml">XML Sitemap</a></li>
           <li><a href="/llms.txt">llms.txt</a></li>
           <li><a href="https://saturumah.net/en/contact/" target="_blank" rel="noopener" aria-label="Contact Satu Rumah Network (opens in new tab)">Contact ↗</a></li>
