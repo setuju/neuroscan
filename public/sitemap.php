@@ -22,6 +22,8 @@ require 'includes/header.php';
   <ul>
     <li><a href="/privacy.php">Privacy Policy</a> — Zero-tracking guarantee, SSRF protection, and report retention details.</li>
     <li><a href="/terms.php">Terms of Service</a> — Responsible scanning rules and AGPL-3.0 open-source licensing.</li>
+    <li><a href="/eula.php">End-User License Agreement (EULA)</a> — Terms governing local extension execution and AGPL-3.0 open-source rights.</li>
+    <li><a href="/license.php">Software License (AGPL-3.0)</a> — Full GNU Affero General Public License v3.0 text and source availability details.</li>
   </ul>
 
   <h2>AI Discovery &amp; Machine-Readable Endpoints</h2>
