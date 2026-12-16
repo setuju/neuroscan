@@ -108,6 +108,7 @@
           <li><a href="/methodology.php">Methodology</a></li>
           <li><a href="/interpret-results.php">Interpret Results</a></li>
           <li><a href="/sitemap.php">Sitemap</a></li>
+          <li><a href="/versions.php">Versions</a></li>
         </ul>
       </div>
 
