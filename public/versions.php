@@ -132,7 +132,7 @@ $releasesPageUrl = "{$repoBaseUrl}/releases";
   <?php if (empty($releases)): ?>
     <p style="color: var(--fg-muted);">
       Release information could not be fetched right now. View releases directly on
-      <a href="<?= htmlspecialchars($releasesPageUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">GitHub Releases</a>.
+      <a href="<?= htmlspecialchars($releasesPageUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" aria-label="GitHub Releases (opens in new tab)" style="color: var(--accent);">GitHub Releases</a>.
     </p>
   <?php else: ?>
     <ul>
