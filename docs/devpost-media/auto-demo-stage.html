@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NeuroScan — Automated Video Demo Stage</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0b1120;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    header {
+      padding: 0.65rem 1.25rem;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
+    }
+    header.hidden-during-rec {
+      display: none !important;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+    label.ctrl-lbl {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #1e293b;
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+    select {
+      background: transparent;
+      color: #f8fafc;
+      border: none;
+      font-size: 0.85rem;
+      outline: none;
+      max-width: 270px;
+    }
+    select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    button {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    button.secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      font-weight: 600;
+    }
+    #stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: #0b1120;
+    }
+    .slide-layer {
+      position: absolute;
+      inset: 1.5rem;
+      margin: auto;
+      max-width: calc(100% - 3rem);
+      max-height: calc(100% - 3rem);
+      width: 1440px;
+      height: 810px;
+      border-radius: 16px;
+      border: 2px solid #1e293b;
+      object-fit: contain;
+      background: #0f172a;
+      opacity: 0;
+      transition: opacity 0.9s ease-in-out;
+      pointer-events: none;
+    }
+    .slide-layer.active {
+      opacity: 1;
+    }
+    #countdown-overlay {
+      position: fixed;
+      inset: 0;
+      background: #0b1120;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      text-align: center;
+    }
+    #countdown-num {
+      font-size: 5.5rem;
+      font-weight: 800;
+      color: #38bdf8;
+      line-height: 1.1;
+    }
+  </style>
+</head>
+<body>
+  <header id="top-bar">
+    <div class="controls">
+      <label class="ctrl-lbl">
+        Voice:
+        <select id="voice-select"></select>
+      </label>
+      <label class="ctrl-lbl">
+        Speed:
+        <select id="rate-select">
+          <option value="0.85">0.85x (Slow)</option>
+          <option value="0.95">0.95x (Calm)</option>
+          <option value="1.0" selected>1.0x (Normal)</option>
+          <option value="1.05">1.05x (Crisp)</option>
+          <option value="1.15">1.15x (Fast)</option>
+        </select>
+      </label>
+      <label class="ctrl-lbl">
+        BGM:
+        <select id="bgm-select">
+          <option value="0.18">Soft (18%)</option>
+          <option value="0.28" selected>Balanced (28%)</option>
+          <option value="0.40">Clear (40%)</option>
+          <option value="0">Off</option>
+        </select>
+      </label>
+    </div>
+    <div class="controls">
+      <button class="secondary" id="test-btn">🔊 Test Ava + BGM</button>
+      <button class="secondary" id="dl-srt-btn" style="display:none;">⬇ Download .SRT</button>
+      <button id="start-btn">▶ Start Auto Demo (5s Timer)</button>
+    </div>
+  </header>
+
+  <div id="countdown-overlay">
+    <div id="countdown-num">5</div>
+    <div style="color:#94a3b8;font-size:1.15rem;margin-top:0.6rem;">Get ready — demo starts in 5 seconds (Esc to exit)</div>
+  </div>
+
+  <main id="stage">
+    <img id="layer-a" class="slide-layer active" src="index-neuro-saturumah.net.png" alt="Slide A" />
+    <img id="layer-b" class="slide-layer" src="02-why-neurodiversity.png" alt="Slide B" />
+  </main>
+
+  <script>
+    const scenes = [
+      {
+        slides: ["index-neuro-saturumah.net.png", "02-why-neurodiversity.png"],
+        spoken: "Traditional accessibility tools check markup, yet roughly one in five people are neurodivergent. A page can pass standard audits and still overwhelm users with ADHD, autism, or dyslexia. Meet NeuroScan — a free, open-source accessibility scanner bridging WCAG two point two double-A with W3C Cognitive Accessibility guidelines.",
+        caption: "Traditional accessibility tools check markup, yet roughly 1 in 5 people are neurodivergent. A page can pass standard audits and still overwhelm users with ADHD, autism, or dyslexia. Meet NeuroScan — a free, open-source accessibility scanner bridging WCAG 2.2 AA with W3C Cognitive Accessibility guidelines."
+      },
+      {
+        slides: ["03-audit-layers-architecture.png"],
+        spoken: "In the web scanner, just paste any URL. Within seconds, NeuroScan audits eight specialized layers: cognitive link density, reading grade across English, Indonesian, and Malay, typography spacing, sensory glare, and motion triggers — complete with copy-paste HTML and CSS fixes.",
+        caption: "In the web scanner, just paste any URL. Within seconds, NeuroScan audits 8 specialized layers: cognitive link density, reading grade across English, Indonesian, and Malay, typography spacing, sensory glare, and motion triggers — complete with copy-paste HTML and CSS fixes."
+      },
+      {
+        slides: ["neuroscan-microsoft-addons.png"],
+        spoken: "And now, our cross-browser extension version zero point six point one is officially published and installable on the Microsoft Edge Add-ons Store, and submitted to Firefox Add-ons.",
+        caption: "And now, our cross-browser extension v0.6.1 is officially published and installable on the Microsoft Edge Add-ons Store, and submitted to Firefox Add-ons."
+      },
+      {
+        slides: ["04-extension-devtools-cdp.png"],
+        spoken: "To audit authenticated dashboards, single-page apps, and live computed CSS, the NeuroScan extension runs one hundred percent locally inside your active tab with zero tracking. On Chromium browsers, one click connects to the Chrome DevTools Protocol to inspect the native Accessibility Tree and emulate prefers-reduced-motion in real time.",
+        caption: "To audit authenticated dashboards, single-page apps, and live computed CSS, the NeuroScan extension runs 100% locally inside your active tab with zero tracking. On Chromium browsers, one click connects to the Chrome DevTools Protocol to inspect the native Accessibility Tree and emulate prefers-reduced-motion in real time."
+      },
+      {
+        slides: ["pagespeedinsight-neuro-saturumah.net.png", "gtmetrix-neuro-saturumah.net.png"],
+        spoken: "NeuroScan practices what it preaches — scoring one hundred across all four Lighthouse pillars on PageSpeed Insights, passing four out of four Agentic Browsing checks, and earning a Grade A one hundred percent score on GTmetrix.",
+        caption: "NeuroScan practices what it preaches — scoring 100 across all four Lighthouse pillars on PageSpeed Insights, passing 4/4 Agentic Browsing checks, and earning a Grade A 100% score on GTmetrix."
+      },
+      {
+        slides: ["05-benchmarks-proof.png"],
+        spoken: "Hardened with defense-in-depth SSRF protection, NeuroScan supports JSON CLI output for CI/CD pipelines and passes eleven global accessibility benchmarks with zero false positives.",
+        caption: "Hardened with defense-in-depth SSRF protection, NeuroScan supports JSON CLI output for CI/CD pipelines and passes 11 global accessibility benchmarks with zero false positives."
+      },
+      {
+        slides: ["01-cover-neuroscan.png"],
+        spoken: "Try NeuroScan free today at neuro dot saturumah dot net, or install the extension from Microsoft Edge Add-ons. Let’s build a web that’s kind to different minds.",
+        caption: "Try NeuroScan free today at neuro.saturumah.net, or install the extension from Microsoft Edge Add-ons. Let’s build a web that’s kind to different minds."
+      }
+    ];
+
+    // Preload semua gambar di awal agar tidak pernah ada flash/kedip saat transisi
+    const allImages = [...new Set(scenes.flatMap(s => s.slides))];
+    allImages.forEach(src => { const pre = new Image(); pre.src = src; });
+
+    // Default Voice: Microsoft Ava Online (Natural)
+    const voiceSelect = document.getElementById("voice-select");
+    function populateVoices() {
+      const voices = speechSynthesis.getVoices().filter(v => v.lang.startsWith("en"));
+      if (!voices.length) return;
+      voiceSelect.innerHTML = "";
+      let avaIndex = -1;
+      voices.forEach((v, idx) => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = v.name;
+        if (v.name.toLowerCase().includes("ava") && v.name.toLowerCase().includes("natural")) {
+          avaIndex = idx;
+        } else if (avaIndex === -1 && v.name.toLowerCase().includes("ava")) {
+          avaIndex = idx;
+        }
+        voiceSelect.appendChild(opt);
+      });
+      if (avaIndex !== -1) voiceSelect.selectedIndex = avaIndex;
+    }
+    speechSynthesis.onvoiceschanged = populateVoices;
+    populateVoices();
+
+    // Warm Ambient Pad BGM (Web Audio API) yang terdengar jelas, lembut & auto-ducking
+    let audioCtx = null;
+    let masterGain = null;
+    let chordTimer = null;
+
+    function startAmbientBGM() {
+      const baseVol = parseFloat(document.getElementById("bgm-select").value);
+      if (baseVol <= 0) return;
+      stopAmbientBGM();
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      masterGain.gain.linearRampToValueAtTime(baseVol, audioCtx.currentTime + 1.2);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(950, audioCtx.currentTime);
+      filter.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+
+      // Warm ambient chords (Fmaj7 -> Cmaj7 -> Am7 -> G6)
+      const chords = [
+        [174.61, 220.00, 261.63, 329.63, 523.25],
+        [130.81, 196.00, 246.94, 329.63, 493.88],
+        [110.00, 196.00, 261.63, 329.63, 392.00],
+        [98.00,  196.00, 246.94, 329.63, 440.00]
+      ];
+      let step = 0;
+
+      function playChord() {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const freqs = chords[step % chords.length];
+        step++;
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const noteGain = audioCtx.createGain();
+          osc.type = idx < 3 ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(f, now);
+
+          const peak = idx < 3 ? 0.22 : 0.12;
+          noteGain.gain.setValueAtTime(0.0001, now);
+          noteGain.gain.linearRampToValueAtTime(peak, now + 1.3);
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 5.6);
+
+          osc.connect(noteGain);
+          noteGain.connect(filter);
+          osc.start(now);
+          osc.stop(now + 5.8);
+        });
+      }
+
+      playChord();
+      chordTimer = setInterval(playChord, 4800);
+    }
+
+    function duckBGM(isSpeaking) {
+      if (!audioCtx || !masterGain) return;
+      const baseVol = parseFloat(document.getElementById("bgm-select").value);
+      if (baseVol <= 0) return;
+      const target = isSpeaking ? baseVol * 0.55 : baseVol * 1.15;
+      masterGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.35);
+    }
+
+    function stopAmbientBGM() {
+      if (chordTimer) clearInterval(chordTimer);
+      chordTimer = null;
+      if (audioCtx && masterGain) {
+        try {
+          masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.6);
+          const ctxToClose = audioCtx;
+          setTimeout(() => ctxToClose.close(), 1800);
+        } catch (e) {}
+      }
+      audioCtx = null;
+      masterGain = null;
+    }
+
+    // Dual-layer zero-flash crossfade
+    const layerA = document.getElementById("layer-a");
+    const layerB = document.getElementById("layer-b");
+    let activeLayer = "a";
+    let currentSrc = "index-neuro-saturumah.net.png";
+
+    function crossfadeTo(nextSrc) {
+      if (nextSrc === currentSrc) return;
+      currentSrc = nextSrc;
+      const incoming = activeLayer === "a" ? layerB : layerA;
+      const outgoing = activeLayer === "a" ? layerA : layerB;
+
+      incoming.onload = () => {
+        incoming.classList.add("active");
+        outgoing.classList.remove("active");
+        activeLayer = activeLayer === "a" ? "b" : "a";
+      };
+      incoming.src = nextSrc;
+      if (incoming.complete) {
+        incoming.classList.add("active");
+        outgoing.classList.remove("active");
+        activeLayer = activeLayer === "a" ? "b" : "a";
+      }
+    }
+
+    // SRT Timestamp Formatter & Auto-Download
+    let demoStartTime = 0;
+    let srtEntries = [];
+
+    function formatSrtTime(ms) {
+      const totalMs = Math.max(0, Math.round(ms));
+      const hrs = String(Math.floor(totalMs / 3600000)).padStart(2, "0");
+      const mins = String(Math.floor((totalMs % 3600000) / 60000)).padStart(2, "0");
+      const secs = String(Math.floor((totalMs % 60000) / 1000)).padStart(2, "0");
+      const millis = String(totalMs % 1000).padStart(3, "0");
+      return `${hrs}:${mins}:${secs},${millis}`;
+    }
+
+    function buildSrtContent() {
+      return srtEntries.map((item, idx) =>
+        `${idx + 1}\n${formatSrtTime(item.start)} --> ${formatSrtTime(item.end)}\n${item.text}\n`
+      ).join("\n");
+    }
+
+    function downloadSrtFile() {
+      if (!srtEntries.length) return;
+      const blob = new Blob([buildSrtContent()], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "neuroscan-demo.srt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("dl-srt-btn").addEventListener("click", downloadSrtFile);
+
+    let subTimer = null;
+    let isRunning = false;
+
+    function playScene(idx) {
+      if (!isRunning) return;
+      if (subTimer) clearTimeout(subTimer);
+
+      if (idx >= scenes.length) {
+        duckBGM(false);
+        setTimeout(() => {
+          stopAmbientBGM();
+          isRunning = false;
+          document.getElementById("dl-srt-btn").style.display = "inline-block";
+          downloadSrtFile();
+        }, 1600);
+        return;
+      }
+
+      const s = scenes[idx];
+      crossfadeTo(s.slides[0]);
+      if (s.slides.length > 1) {
+        subTimer = setTimeout(() => crossfadeTo(s.slides[1]), 7500);
+      }
+
+      const utter = new SpeechSynthesisUtterance(s.spoken);
+      const chosen = speechSynthesis.getVoices().find(v => v.name === voiceSelect.value);
+      if (chosen) utter.voice = chosen;
+      utter.rate = parseFloat(document.getElementById("rate-select").value);
+      utter.volume = 1.0;
+
+      let segStart = 0;
+      utter.onstart = () => {
+        segStart = performance.now() - demoStartTime;
+        duckBGM(true);
+      };
+      utter.onend = () => {
+        const segEnd = performance.now() - demoStartTime;
+        srtEntries.push({ start: segStart, end: segEnd, text: s.caption });
+        duckBGM(false);
+        setTimeout(() => playScene(idx + 1), 850);
+      };
+      speechSynthesis.speak(utter);
+    }
+
+    document.getElementById("test-btn").addEventListener("click", () => {
+      speechSynthesis.cancel();
+      startAmbientBGM();
+      const u = new SpeechSynthesisUtterance("Hello! This is Ava presenting NeuroScan with background music.");
+      const chosen = speechSynthesis.getVoices().find(v => v.name === voiceSelect.value);
+      if (chosen) u.voice = chosen;
+      u.rate = parseFloat(document.getElementById("rate-select").value);
+      u.volume = 1.0;
+      u.onstart = () => duckBGM(true);
+      u.onend = () => {
+        duckBGM(false);
+        setTimeout(stopAmbientBGM, 1800);
+      };
+      speechSynthesis.speak(u);
+    });
+
+    document.getElementById("start-btn").addEventListener("click", () => {
+      speechSynthesis.cancel();
+      srtEntries = [];
+      currentSrc = "index-neuro-saturumah.net.png";
+      layerA.src = currentSrc;
+      layerA.classList.add("active");
+      layerB.classList.remove("active");
+      activeLayer = "a";
+
+      document.getElementById("top-bar").classList.add("hidden-during-rec");
+      const overlay = document.getElementById("countdown-overlay");
+      const numEl = document.getElementById("countdown-num");
+      overlay.style.display = "flex";
+
+      let count = 5;
+      numEl.textContent = count;
+      startAmbientBGM();
+
+      const timer = setInterval(() => {
+        count--;
+        if (count > 0) {
+          numEl.textContent = count;
+        } else {
+          clearInterval(timer);
+          overlay.style.display = "none";
+          demoStartTime = performance.now();
+          isRunning = true;
+          playScene(0);
+        }
+      }, 1000);
+    });
+
+    // Tekan Esc untuk menampilkan kembali toolbar & tombol unduh .SRT
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        isRunning = false;
+        if (subTimer) clearTimeout(subTimer);
+        speechSynthesis.cancel();
+        stopAmbientBGM();
+        document.getElementById("countdown-overlay").style.display = "none";
+        document.getElementById("top-bar").classList.remove("hidden-during-rec");
+        if (srtEntries.length) {
+          document.getElementById("dl-srt-btn").style.display = "inline-block";
+        }
+      }
+    });
+  </script>
+</body>
+</html>
