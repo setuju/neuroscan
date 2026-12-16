@@ -164,15 +164,13 @@ require 'includes/header.php';
 
   <div class="ext-banner glass">
     <div class="ext-banner-info">
-      <div class="ext-eyebrow">🔬 Browser Extension v0.6.1 · DevTools Mode</div>
+      <div class="ext-eyebrow">🔬 Browser Extension · DevTools Mode</div>
       <p>
         Testing a live web app, a logged-in page, or want <strong>DevTools Accessibility Tree (CDP 1.3)</strong> checks? Run NeuroScan right inside your browser tab.
       </p>
     </div>
     <div class="ext-actions">
-      <a href="https://github.com/setuju/neuroscan-ext/releases/download/v0.6.1/neuroscan-firefox-v0.6.1.zip" class="btn-chip">🦊 Firefox</a>
-      <a href="https://github.com/setuju/neuroscan-ext/releases/download/v0.6.1/neuroscan-edge-v0.6.1.zip" class="btn-chip">🌐 Edge</a>
-      <a href="https://github.com/setuju/neuroscan-ext/releases/download/v0.6.1/neuroscan-chrome-v0.6.1.zip" class="btn-chip">🧩 Chrome</a>
+      <a href="/versions.php" class="btn-chip">📦 All Versions &amp; Downloads</a>
       <a href="https://github.com/setuju/neuroscan-ext" target="_blank" rel="noopener" aria-label="GitHub source code (opens in new tab)" class="btn-chip">Source ↗</a>
     </div>
   </div>
