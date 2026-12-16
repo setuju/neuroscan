@@ -40,7 +40,7 @@ AGPL;
 <div class="page-content glass">
   <h1>Software License (AGPL-3.0)</h1>
   <p style="color: var(--fg-muted); margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem;">
-    <em>Licensed under the GNU Affero General Public License, version 3 or later &middot; Repository: <a href="https://github.com/setuju/neuroscan-ext" target="_blank" rel="noopener" style="color: var(--accent);">github.com/setuju/neuroscan-ext</a></em>
+    <em>Licensed under the GNU Affero General Public License, version 3 or later &middot; Repository: <a href="https://github.com/setuju/neuroscan-ext" target="_blank" rel="noopener" aria-label="github.com/setuju/neuroscan-ext repository (opens in new tab)" style="color: var(--accent);">github.com/setuju/neuroscan-ext</a></em>
   </p>
   <pre style="white-space: pre-wrap; word-wrap: break-word; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0.75rem; padding: 1.25rem; color: #e2e8f0; font-size: 0.85rem; line-height: 1.55; max-height: 70vh; overflow: auto;"><?= htmlspecialchars($licenseText, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></pre>
 </div>

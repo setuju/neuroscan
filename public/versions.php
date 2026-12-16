@@ -126,7 +126,7 @@ $releasesPageUrl = "{$repoBaseUrl}/releases";
 <div class="page-content glass">
   <h1>Versions &amp; Releases</h1>
   <p style="color: var(--fg-muted); margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem;">
-    Automatically synced from <a href="<?= htmlspecialchars($repoBaseUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">github.com/<?= htmlspecialchars($owner . '/' . $repo, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></a> &middot; Cached every 15 minutes.
+    Automatically synced from <a href="<?= htmlspecialchars($repoBaseUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository (opens in new tab)" style="color: var(--accent);">github.com/<?= htmlspecialchars($owner . '/' . $repo, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></a> &middot; Cached every 15 minutes.
   </p>
 
   <?php if (empty($releases)): ?>
@@ -156,7 +156,7 @@ $releasesPageUrl = "{$repoBaseUrl}/releases";
         ?>
         <li style="margin-bottom: 1.5rem;">
           <strong>
-            <a href="<?= htmlspecialchars($relUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">
+            <a href="<?= htmlspecialchars($relUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= htmlspecialchars($relName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?> release on GitHub (opens in new tab)" style="color: var(--accent);">
               <?= htmlspecialchars($relName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
             </a>
           </strong>
@@ -182,7 +182,7 @@ $releasesPageUrl = "{$repoBaseUrl}/releases";
                   $assetUrl  = safe_https_url((string)($asset['browser_download_url'] ?? ''), $relUrl);
                 ?>
                 <li>
-                  <a href="<?= htmlspecialchars($assetUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" style="color: var(--fg-muted);">
+                  <a href="<?= htmlspecialchars($assetUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" aria-label="Download <?= htmlspecialchars($assetName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?> (opens in new tab)" style="color: var(--fg-muted);">
                     <?= htmlspecialchars($assetName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
                   </a>
                 </li>

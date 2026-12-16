@@ -16,15 +16,15 @@ require 'includes/header.php';
     <h2>Option 2: Browser Extension (DevTools Precision)</h2>
     <p>For JavaScript-heavy web apps (SPAs), authenticated pages behind logins, or engine-level DevTools verification, run NeuroScan directly inside your browser:</p>
     <ul>
-      <li style="margin-bottom: 0.6rem;"><strong>Install from Official Add-on Stores:</strong> Get NeuroScan directly on <a href="https://microsoftedge.microsoft.com/addons/detail/neuroscan-%E2%80%94-neurodivergen/jngjjggekhoplbcomalofnoogcmjklaa" target="_blank" rel="noopener">Microsoft Edge Add-ons</a> (Published) or <a href="https://addons.mozilla.org/en-US/addon/neuroscan-neurodivergent/" target="_blank" rel="noopener">Firefox Add-ons (AMO)</a>.</li>
-      <li style="margin-bottom: 0.6rem;"><strong>Manual / Browser (.zip) Package:</strong> Download the latest Firefox, Edge, or Chrome package from <a href="/versions.php">Versions &amp; Releases</a> or <a href="https://github.com/setuju/neuroscan-ext" target="_blank" rel="noopener">github.com/setuju/neuroscan-ext</a>.</li>
+      <li style="margin-bottom: 0.6rem;"><strong>Install from Official Add-on Stores:</strong> Get NeuroScan directly on <a href="https://microsoftedge.microsoft.com/addons/detail/neuroscan-%E2%80%94-neurodivergen/jngjjggekhoplbcomalofnoogcmjklaa" target="_blank" rel="noopener" aria-label="Microsoft Edge Add-ons (opens in new tab)">Microsoft Edge Add-ons</a> (Published) or <a href="https://addons.mozilla.org/en-US/addon/neuroscan-neurodivergent/" target="_blank" rel="noopener" aria-label="Firefox Add-ons AMO (opens in new tab)">Firefox Add-ons (AMO)</a>.</li>
+      <li style="margin-bottom: 0.6rem;"><strong>Manual / Browser (.zip) Package:</strong> Download the latest Firefox, Edge, or Chrome package from <a href="/versions.php">Versions &amp; Releases</a> or <a href="https://github.com/setuju/neuroscan-ext" target="_blank" rel="noopener" aria-label="github.com/setuju/neuroscan-ext on GitHub (opens in new tab)">github.com/setuju/neuroscan-ext</a>.</li>
       <li style="margin-bottom: 0.6rem;"><strong>Quick Scan Tab (All Browsers):</strong> Audits live <code>window.getComputedStyle()</code> values, heading hierarchy, reading level, and active <code>document.getAnimations()</code> loops locally in milliseconds.</li>
       <li style="margin-bottom: 0.6rem;"><strong>🔬 DevTools Audit (Chrome &amp; Edge):</strong> Attaches Chrome DevTools Protocol (<code>CDP 1.3</code>) to inspect Chromium's native <strong>Full Accessibility Tree (<code>AXTree</code>)</strong> and live-emulate <code>prefers-reduced-motion: reduce</code>.</li>
       <li style="margin-bottom: 0.6rem;"><strong>Open Full Web Report ↗:</strong> Click inside the extension popup to launch <code>neuro.saturumah.net</code> with your active tab URL automatically pre-filled.</li>
     </ul>
 
     <h2>Option 3: CLI Scanner (CI/CD &amp; Automation)</h2>
-    <p>Run NeuroScan from your terminal or automated pipeline using the open-source repository (<a href="https://github.com/setuju/neuroscan" target="_blank" rel="noopener">github.com/setuju/neuroscan</a>):</p>
+    <p>Run NeuroScan from your terminal or automated pipeline using the open-source repository (<a href="https://github.com/setuju/neuroscan" target="_blank" rel="noopener" aria-label="github.com/setuju/neuroscan on GitHub (opens in new tab)">github.com/setuju/neuroscan</a>):</p>
     <div class="fix-hint">
       <code style="font-size: 0.92rem;">php bin/scan https://example.com --json</code>
     </div>
@@ -32,7 +32,7 @@ require 'includes/header.php';
         <h2>Video Walkthrough</h2>
     <p>Prefer a quick visual overview? Watch our 2-minute walkthrough covering the Web Scanner, Microsoft Edge &amp; Firefox extensions, and Chromium DevTools <code>CDP 1.3</code> Accessibility Tree auditing:</p>
     <div class="fix-hint" style="margin-bottom: 1.5rem;">
-      <a href="https://www.youtube.com/watch?v=y8A15q-zzTc" target="_blank" rel="noopener noreferrer" style="font-weight: 700;">&#9654; Watch NeuroScan Video Demo on YouTube &nearr;</a>
+      <a href="https://www.youtube.com/watch?v=y8A15q-zzTc" target="_blank" rel="noopener noreferrer" aria-label="Watch NeuroScan Video Demo on YouTube (opens in new tab)" style="font-weight: 700;">&#9654; Watch NeuroScan Video Demo on YouTube &nearr;</a>
     </div>
 
     <h2>Who is this for?</h2>

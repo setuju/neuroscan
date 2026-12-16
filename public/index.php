@@ -258,7 +258,7 @@ require 'includes/header.php';
     <div class="steps-footer" style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border, rgba(148,163,184,0.2));padding-bottom:1rem;margin-bottom:1rem;">
       <div>
         <strong style="color: var(--fg);">Browser Extension:</strong>
-        <span>Install directly from <a href="https://microsoftedge.microsoft.com/addons/detail/neuroscan-%E2%80%94-neurodivergen/jngjjggekhoplbcomalofnoogcmjklaa" target="_blank" rel="noopener">Microsoft Edge Add-ons</a> or view on <a href="https://addons.mozilla.org/en-US/addon/neuroscan-neurodivergent/" target="_blank" rel="noopener">Firefox Add-ons (AMO)</a> or check all <a href="/versions.php">releases &amp; packages</a>.</span>
+        <span>Install directly from <a href="https://microsoftedge.microsoft.com/addons/detail/neuroscan-%E2%80%94-neurodivergen/jngjjggekhoplbcomalofnoogcmjklaa" target="_blank" rel="noopener" aria-label="Microsoft Edge Add-ons (opens in new tab)">Microsoft Edge Add-ons</a> or view on <a href="https://addons.mozilla.org/en-US/addon/neuroscan-neurodivergent/" target="_blank" rel="noopener" aria-label="Firefox Add-ons AMO (opens in new tab)">Firefox Add-ons (AMO)</a> or check all <a href="/versions.php">releases &amp; packages</a>.</span>
       </div>
     </div>
     <div class="steps-footer">
