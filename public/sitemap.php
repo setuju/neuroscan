@@ -12,7 +12,8 @@ require 'includes/header.php';
   <h2>Core Web Application</h2>
   <ul>
     <li><a href="/">Home &amp; Web Accessibility Scanner</a> — Run instant WCAG 2.2 AA and W3C COGA audits on any public URL.</li>
-    <li><a href="/how-to-use.php">How to Use</a> — Step-by-step guide for the Web Scanner, Cross-Browser Extension v0.6.1, and CLI tool.</li>
+    <li><a href="/versions.php">Versions &amp; Releases</a> — Automated release and package history synced from GitHub.</li>
+    <li><a href="/how-to-use.php">How to Use</a> — Step-by-step guide for the Web Scanner, Cross-Browser Extension, and CLI tool.</li>
     <li><a href="/methodology.php">Methodology</a> — Research references, scoring thresholds, and neurodivergent design rationale.</li>
     <li><a href="/interpret-results.php">Interpret Results</a> — How to read Pass, Warning, Fail statuses and Chrome DevTools Accessibility Tree findings.</li>
   </ul>
@@ -34,7 +35,7 @@ require 'includes/header.php';
   <h2>Open-Source Repositories</h2>
   <ul>
     <li><a href="https://github.com/setuju/neuroscan" target="_blank" rel="noopener" aria-label="NeuroScan Core and Web App on GitHub (opens in new tab)">NeuroScan Core &amp; Web App (GitHub) ↗</a></li>
-    <li><a href="https://github.com/setuju/neuroscan-ext" target="_blank" rel="noopener" aria-label="NeuroScan Browser Extension v0.6.1 on GitHub (opens in new tab)">NeuroScan Browser Extension v0.6.1 (GitHub) ↗</a></li>
+    <li><a href="https://github.com/setuju/neuroscan-ext" target="_blank" rel="noopener" aria-label="NeuroScan Browser Extension on GitHub (opens in new tab)">NeuroScan Browser Extension (GitHub) ↗</a></li>
   </ul>
 </div>
 <?php require 'includes/footer.php'; ?>

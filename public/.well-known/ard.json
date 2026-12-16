@@ -14,7 +14,7 @@
       ],
       "data": {
         "name": "NeuroScan",
-        "version": "0.6.1",
+        "version": "0.7.1",
         "description": "Inclusive web accessibility auditing suite for neurodivergent minds (ADHD, autism, dyslexia) bridging WCAG 2.2 AA and W3C COGA via Web Scanner, CLI (--json), and Cross-Browser Extension with Chrome DevTools Protocol (CDP 1.3).",
         "url": "https://neuro.saturumah.net/",
         "documentationUrl": "https://neuro.saturumah.net/methodology.php",

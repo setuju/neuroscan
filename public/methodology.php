@@ -75,6 +75,6 @@ require 'includes/header.php';
 
   <h2>3. Static vs. In-Browser Precision &amp; Limitations</h2>
   <p><strong>Automated tools cannot replace human judgment.</strong> The server-side web scanner parses initial static HTML without executing JavaScript—which is fast and privacy-preserving, but may miss client-rendered elements on React, Vue, or Next.js applications.</p>
-  <p>To overcome this limitation, use the <a href="https://github.com/setuju/neuroscan-ext" target="_blank" rel="noopener">NeuroScan Browser Extension (v0.6.1)</a> to audit the live rendered DOM, computed CSS, and native DevTools Accessibility Tree directly inside your browser. NeuroScan serves as a starting point for deeper manual testing with neurodivergent users.</p>
+  <p>To overcome this limitation, use the <a href="/versions.php">NeuroScan Browser Extension</a> to audit the live rendered DOM, computed CSS, and native DevTools Accessibility Tree directly inside your browser. NeuroScan serves as a starting point for deeper manual testing with neurodivergent users.</p>
 </div>
 <?php require 'includes/footer.php'; ?>

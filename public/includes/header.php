@@ -149,7 +149,7 @@ $isHome = ($path === '/' || $path === '/index.php');
       <a href="/how-to-use.php"<?= ($path === '/how-to-use.php') ? ' aria-current="page"' : '' ?>>How to use</a>
       <a href="/methodology.php"<?= ($path === '/methodology.php') ? ' aria-current="page"' : '' ?>>Methodology</a>
       <a href="/interpret-results.php"<?= ($path === '/interpret-results.php') ? ' aria-current="page"' : '' ?>>Interpret Results</a>
-      <a href="https://github.com/setuju/neuroscan-ext" target="_blank" rel="noopener" aria-label="Browser Extension on GitHub (opens in new tab)" class="nav-ext">Extension v0.6.1 ↗</a>
+      <a href="https://github.com/setuju/neuroscan-ext" target="_blank" rel="noopener" aria-label="Browser Extension on GitHub (opens in new tab)" class="nav-ext">Extension ↗</a>
     </nav>
   </div>
 </header>
